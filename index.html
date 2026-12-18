@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayo Mendesain Aplikasi! - Media Belajar Interaktif SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#2C2C2C;--cream:#FFF6E0;--blue:#378ADD;--green:#1D9E75;--pink:#D4537E;--yellow:#FAC775;--red:#E24B4A;--purple:#7F77DD}
+html,body{margin:0}
+body{font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background-color:var(--cream);background-image:radial-gradient(#F3DFAE 1.5px,transparent 1.5px);background-size:22px 22px;min-height:100vh}
+button{font-family:inherit}
+.hidden{display:none!important}
+
+/* ===== Header ===== */
+.hero{position:relative;text-align:center;padding:36px 16px 22px;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,50px);font-weight:600;margin:0 0 6px;line-height:1.1}
+.hero h1 span{display:inline-block}
+.hero h1 .c1{color:var(--red)}.hero h1 .c2{color:var(--blue)}.hero h1 .c3{color:var(--green)}.hero h1 .c4{color:var(--pink)}
+.hero p{margin:0 auto 22px;font-size:18px;color:#5E5E5E;max-width:560px}
+.deco{position:absolute;font-size:38px;opacity:.9;animation:float 4s ease-in-out infinite}
+.d1{left:6%;top:24px;color:var(--yellow)}.d2{right:7%;top:30px;color:var(--pink);animation-delay:1s}
+.d3{left:14%;bottom:18px;color:var(--blue);animation-delay:2s;font-size:30px}.d4{right:15%;bottom:14px;color:var(--green);animation-delay:.5s;font-size:30px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(8deg)}}
+.tabs{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tab{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;padding:12px 22px;border-radius:18px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
+.tab i{font-size:24px}
+.tab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#FFF0C2}
+.tab:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.tab.on{background:var(--yellow)}
+
+/* ===== Layout ===== */
+main{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
+.pcard{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:20px 22px}
+.howto{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding:14px 18px}
+.howto .mascot{width:50px;height:50px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
+.howto b{font-size:18px;font-weight:600;display:block}
+.howto span{font-size:15px;color:#5E5E5E}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:24px;align-items:start}
+.phone-wrap{background:#E6F1FB;border:3px solid var(--ink);border-radius:26px;box-shadow:6px 6px 0 var(--ink);padding:14px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.phone-wrap.green{background:#E1F5EE}
+.cap{font-size:15px;color:#444}
+.tip{font-size:13px;color:#5E5E5E;display:flex;align-items:center;gap:4px}
+.step-title{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;margin:0 0 10px}
+.num{width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;border:2px solid var(--ink);flex-shrink:0}
+.step{margin-bottom:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.phone-wrap{max-width:330px;margin:0 auto}.deco{display:none}}
+
+/* ===== Tombol pilihan (gaya anak-anak) ===== */
+.kbtn{border:2.5px solid var(--ink);background:#fff;border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;color:var(--ink);transition:transform .1s,box-shadow .1s,background .15s;font-size:15px}
+.kbtn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);background:#FFF0C2}
+.kbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.kbtn.on{background:var(--blue);color:#fff}
+.kbtn.ok{background:var(--green);color:#fff}
+.kbtn.no{background:var(--red);color:#fff}
+.ab{display:flex;flex-direction:column;align-items:center;gap:4px;width:110px;padding:12px 6px;font-size:15px}
+.ab i{font-size:32px}
+.qb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:120px;height:46px;padding:0 14px;font-size:16px;font-weight:500}
+.pc{height:38px;padding:0 12px;font-size:14px}
+.ib{width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:22px;padding:0}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;transition:transform .1s}
+.sw:hover{transform:scale(1.15)}
+.sw.on{transform:scale(1.15);box-shadow:0 0 0 4px var(--yellow)}
+.box{background:#F7F3FF;border:2.5px dashed var(--purple);border-radius:16px;padding:14px}
+.small-lbl{font-size:14px;color:#5E5E5E;margin:0 0 8px}
+.bigbtn{display:inline-flex;align-items:center;gap:8px;font-size:18px;font-weight:600;padding:12px 22px;border-radius:16px;border:3px solid var(--ink);background:var(--green);color:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
+.bigbtn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#0F6E56}
+.bigbtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.scorebig{font-size:56px;font-weight:600;line-height:1}
+.bar{height:18px;background:#EFEFEF;border:2.5px solid var(--ink);border-radius:12px;overflow:hidden;margin:12px 0}
+.bar div{height:100%;width:0;background:var(--green);transition:width .5s}
+.stars{font-size:30px;display:flex;gap:4px}
+
+/* ===== Layar HP (mockup aplikasi) ===== */
+.phone{width:270px;height:540px;border-radius:34px;border:8px solid var(--ink);background:#fff;overflow:hidden;display:flex;flex-direction:column;color:#1a1a1a;font-size:13px;line-height:1.3;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.phone *{box-sizing:border-box}
+.phone p{margin:0}
+.phone b{font-weight:600}
+.nav{display:flex;justify-content:space-around;align-items:center;padding:6px 0 8px;border-top:1px solid #ddd;background:#fff}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#444;cursor:pointer;min-width:44px}
+.ni i{font-size:22px}
+
+/* ===== Aplikasi absen ===== */
+.phone.absen{background:#F6F7F5}
+.lb{display:block;font-size:12px;color:#444;margin:0 0 4px}
+.fld{display:block;width:100%;height:34px;background:#fff;color:#1a1a1a;border:1px solid #D1D1D1;border-radius:10px;padding:0 10px;font-size:13px;font-family:inherit;outline:none}
+.fld:hover{border-color:#5DCAA5}
+.fld:focus{border-color:var(--green);box-shadow:0 0 0 3px #E1F5EE}
+.fld.bad{border-color:var(--red)}
+.kgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kl{height:32px;border-radius:9px;background:#fff;color:#1a1a1a;border:1px solid #D1D1D1;font-size:13px;font-family:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .1s,background .15s}
+.kl:hover{background:#E1F5EE;color:#0F6E56;border-color:var(--green);transform:scale(1.08)}
+.kl.on,.kl.on:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.kl:active{transform:scale(.95)}
+.pbtn{width:100%;height:42px;border-radius:12px;background:var(--green);color:#fff;border:none;font-size:14px;font-weight:600;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .1s,background .15s}
+.pbtn:hover{background:#0F6E56}
+.pbtn:active{transform:scale(.98)}
+.err{height:14px;margin:3px 0 0!important;font-size:11px;color:#A32D2D}
+.acard{background:#fff;border-radius:12px;border:1px solid #EAEAEA}
+.list-row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.list-row+.list-row{border-top:2px dashed #EAEAEA}
+.badge{font-size:14px;padding:4px 12px;border-radius:12px;background:#E1F5EE;color:#085041;border:2px solid var(--green)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <i class="ti ti-star deco d1" aria-hidden="true"></i>
+  <i class="ti ti-heart deco d2" aria-hidden="true"></i>
+  <i class="ti ti-cloud deco d3" aria-hidden="true"></i>
+  <i class="ti ti-rocket deco d4" aria-hidden="true"></i>
+  <h1><span class="c1">Ayo</span> <span class="c2">Mendesain</span> <span style="white-space:nowrap"><span class="c3">Aplikasi</span><span class="c4">!</span></span></h1>
+  <p>Belajar merancang tampilan aplikasi sambil bermain</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="desain" role="tab" aria-selected="true"><i class="ti ti-palette" aria-hidden="true"></i>Desain aplikasimu</button>
+    <button class="tab" data-tab="absen" role="tab" aria-selected="false"><i class="ti ti-school" aria-hidden="true"></i>Aplikasi absen</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ================= TAB 1: DESAIN APLIKASI ================= -->
+  <section id="tab-desain">
+    <div class="pcard howto">
+      <div class="mascot"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+      <div><b>Cara bermain</b><span>Pilih jenis aplikasi, tebak mirip aplikasi apa, lalu ganti ikon dan warnanya. Tekan Cek skor untuk melihat nilaimu!</span></div>
+    </div>
+    <div class="grid">
+      <div class="phone-wrap">
+        <div class="phone" id="d-phone"></div>
+        <span class="cap" id="d-cap">Mirip aplikasi: ???</span>
+        <span class="tip"><i class="ti ti-hand-finger" aria-hidden="true"></i>Klik tombol di HP untuk mengubahnya</span>
+      </div>
+      <div class="pcard">
+        <div class="step">
+          <p class="step-title"><span class="num">1</span>Mau buat aplikasi apa?</p>
+          <div class="row" id="d-apps">
+            <button class="kbtn ab on" data-a="chat"><i class="ti ti-message-circle" aria-hidden="true"></i>Kirim pesan</button>
+            <button class="kbtn ab" data-a="video"><i class="ti ti-player-play" aria-hidden="true"></i>Nonton video</button>
+            <button class="kbtn ab" data-a="foto"><i class="ti ti-camera" aria-hidden="true"></i>Lihat foto</button>
+          </div>
+        </div>
+        <div class="step">
+          <p class="step-title"><span class="num">2</span>Tebak, aplikasimu mirip aplikasi apa?</p>
+          <div class="row" id="d-quiz">
+            <button class="kbtn qb" data-q="WhatsApp">WhatsApp</button>
+            <button class="kbtn qb" data-q="YouTube">YouTube</button>
+            <button class="kbtn qb" data-q="Instagram">Instagram</button>
+            <button class="kbtn qb" data-q="TikTok">TikTok</button>
+          </div>
+        </div>
+        <div class="step">
+          <p class="step-title"><span class="num">3</span>Pilih warna utama aplikasi</p>
+          <div class="row" id="d-warna"></div>
+        </div>
+        <div class="step">
+          <p class="step-title"><span class="num">4</span>Atur ikon dan warna tiap tombol</p>
+          <div class="box" id="d-editor"></div>
+        </div>
+        <div class="step" style="margin-bottom:0">
+          <p class="step-title"><span class="num">5</span>Ikon aplikasi di layar HP</p>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+            <div id="d-tile" style="width:60px;height:60px;border-radius:16px;border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;background:#878787"></div>
+            <div class="row" id="d-ikon" style="flex:1"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="pcard" style="margin-top:26px">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div>
+          <div style="font-size:16px;color:#5E5E5E">Skor desainmu</div>
+          <div><span class="scorebig" id="d-skor">?</span> <span style="font-size:20px;color:#5E5E5E">/ 100</span></div>
+        </div>
+        <div class="stars" id="d-stars"></div>
+        <span style="flex:1"></span>
+        <button class="bigbtn" id="d-cek"><i class="ti ti-checks" aria-hidden="true"></i>Cek skor</button>
+      </div>
+      <p id="d-err" style="margin:8px 0 0;font-size:15px;color:#A32D2D"></p>
+      <div class="bar"><div id="d-bar"></div></div>
+      <div id="d-rinci" style="font-size:16px;line-height:1.9"></div>
+      <p id="d-hint" style="margin:8px 0 0;font-size:15px;color:#5E5E5E"></p>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: APLIKASI ABSEN ================= -->
+  <section id="tab-absen" class="hidden">
+    <div class="pcard howto">
+      <div class="mascot" style="background:#9FE1CB"><i class="ti ti-school" aria-hidden="true"></i></div>
+      <div><b>Ayo absen!</b><span>Tulis namamu, nomor absen, dan pilih kelasmu. Lalu tekan Absen sekarang.</span></div>
+    </div>
+    <div class="grid">
+      <div class="phone-wrap green">
+        <div class="phone absen" id="a-phone"></div>
+      </div>
+      <div class="pcard">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+          <i class="ti ti-clipboard-list" aria-hidden="true" style="font-size:26px;color:var(--green)"></i>
+          <span style="font-weight:600;font-size:20px;flex:1">Daftar hadir</span>
+          <span class="badge" id="a-count">0 siswa</span>
+        </div>
+        <p style="margin:0 0 12px;font-size:15px;color:#5E5E5E">SDN Dresi Wetan · Sabtu, 19 Desember 2026</p>
+        <div id="a-list"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Media pembelajaran interaktif · Merancang desain sistem untuk siswa SD</footer>
+
+<script>
+/* ===== Tab ===== */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
+    document.getElementById('tab-desain').classList.toggle('hidden',t.dataset.tab!=='desain');
+    document.getElementById('tab-absen').classList.toggle('hidden',t.dataset.tab!=='absen');
+  });
+});
+const ic=(n,st='')=>`<i class="ti ti-${n}" style="${st}" aria-hidden="true"></i>`;
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ================= MODUL 1: DESAIN APLIKASI ================= */
+(function(){
+const $=id=>document.getElementById('d-'+id);
+const W=[['Abu-abu','#878787'],['Hijau','#1D9E75'],['Biru','#378ADD'],['Ungu','#7F77DD'],['Pink','#D4537E'],['Oranye','#D85A30'],['Kuning','#BA7517'],['Merah','#E24B4A'],['Hitam','#2C2C2C']];
+const I=['message-circle','player-play','camera','star','heart','mood-smile','music','rocket','paw','planet'];
+const APPS={
+ chat:{n:'ObrolanKu',c:'#1D9E75',ans:'WhatsApp',i:'message-circle',why:'Ada daftar chat, Status, Komunitas, dan Panggilan.',parts:[
+  ['kamera','Kamera',['camera'],['camera','phone','music','home']],
+  ['chat','Chat',['message-circle'],['shopping-cart','message-circle','book','sun']],
+  ['status','Status',['circle-dashed'],['star','trash','circle-dashed','map-pin']],
+  ['komunitas','Komunitas',['users-group'],['car','flag','cake','users-group']],
+  ['panggilan','Panggilan',['phone'],['mail','phone','printer','umbrella']],
+  ['tambah','Tambah chat',['message-plus'],['trash','x','message-plus','lock']]]},
+ video:{n:'TontonKu',c:'#E24B4A',ans:'YouTube',i:'player-play',why:'Ada daftar video dengan thumbnail dan menu Langganan.',parts:[
+  ['beranda','Beranda',['home'],['tools','home','plant','cloud']],
+  ['pendek','Video pendek',['bolt','movie'],['printer','bolt','key','apple']],
+  ['unggah','Unggah',['circle-plus'],['circle-minus','x','circle-plus','trash']],
+  ['langganan','Langganan',['playlist','player-play'],['bed','fish','playlist','scissors']],
+  ['lonceng','Notifikasi',['bell'],['ball-football','bell','pencil','tree']],
+  ['cari','Cari',['search'],['search','music','heart','cake']]]},
+ foto:{n:'FotoKu',c:'#D4537E',ans:'Instagram',i:'camera',why:'Ada lingkaran cerita, foto teman, dan tombol suka.',parts:[
+  ['beranda','Beranda',['home'],['car','home','moon','book']],
+  ['cari','Cari',['search'],['search','trash','sun','fish']],
+  ['unggah','Unggah foto',['square-plus'],['square-x','lock','square-plus','printer']],
+  ['video','Video',['movie'],['movie','pizza','bed','key']],
+  ['notif','Suka',['heart'],['tools','heart','umbrella','apple']],
+  ['pesan','Kirim pesan',['send'],['plant','cloud','send','ball-basketball']]]}
+};
+let s={a:'chat',c:'#878787',i:'message-circle',g:null,sel:'kamera',p:{},chk:false};
+const A=()=>APPS[s.a];
+const part=id=>A().parts.find(x=>x[0]==id);
+const SW=(w,on,attr)=>`<button class="sw ${on?'on':''}" aria-label="${w[0]}" aria-pressed="${on}" title="${w[0]}" ${attr}="${w[1]}" style="background:${w[1]}">${on?ic('check'):''}</button>`;
+function P(id,def='',st=''){const v=s.p[id]||{};const on=s.sel==id;return `<span data-p="${id}" style="cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;padding:1px;${on?'outline:2px dashed #534AB7;outline-offset:2px;':''}color:${v.c||def};${st}">${ic(v.i||'question-mark')}</span>`}
+const NI=(id,label,def='',st='')=>`<div class="ni" data-p="${id}">${P(id,def,st)}${label?`<span>${label}</span>`:''}</div>`;
+const FIX=(i,l)=>`<div class="ni">${ic(i)}${l?`<span>${l}</span>`:''}</div>`;
+function chat(c){
+  const p=[['Ibu','Jangan lupa makan ya','07.10',2],['Kelas 2A','Bu Guru: besok bawa krayon','06.45',5],['Budi','Main bola nanti sore?','Kemarin',0],['Sari','Gambarku sudah jadi','Kemarin',0]];
+  const t=s.p.tambah||{};
+  return `<div style="padding:12px 14px 8px;display:flex;align-items:center;gap:12px"><b style="font-size:19px;flex:1;color:${c}">${A().n}</b>${P('kamera','','font-size:20px')}${ic('dots-vertical','font-size:20px')}</div>
+  <div style="margin:0 12px 8px;background:#EFEFEF;border-radius:18px;padding:7px 12px;color:#878787;font-size:12px;display:flex;gap:6px;align-items:center">${ic('search','font-size:15px')}Cari...</div>
+  <div style="display:flex;gap:6px;padding:0 12px 6px">${['Semua','Belum dibaca','Grup'].map((x,k)=>`<span style="padding:3px 10px;border-radius:12px;font-size:11px;${k==0?'background:'+c+'33;color:'+c:'background:#EFEFEF;color:#5E5E5E'}">${x}</span>`).join('')}</div>
+  <div style="flex:1;overflow:hidden;position:relative">${p.map(x=>`<div style="display:flex;gap:10px;padding:9px 12px"><div style="width:38px;height:38px;border-radius:50%;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center;font-weight:600;flex-shrink:0">${x[0][0]}</div><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between"><b>${x[0]}</b><span style="font-size:11px;color:${x[3]?c:'#878787'}">${x[2]}</span></div><div style="display:flex;justify-content:space-between;gap:6px"><span style="color:#5E5E5E;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x[1]}</span>${x[3]?`<span style="background:${c};color:#fff;border-radius:10px;font-size:11px;padding:0 6px">${x[3]}</span>`:''}</div></div></div>`).join('')}
+  <div data-p="tambah" style="cursor:pointer;position:absolute;right:14px;bottom:12px;width:46px;height:46px;border-radius:14px;background:${t.c||c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;${s.sel=='tambah'?'outline:2px dashed #534AB7;outline-offset:2px':''}">${ic(t.i||'question-mark')}</div></div>
+  <div class="nav">${NI('chat','Chat',c)}${NI('status','Status')}${NI('komunitas','Komunitas')}${NI('panggilan','Panggilan')}</div>`;
+}
+function video(c){
+  const v=[['Lagu anak: naik kereta api','Musik Ceria','12rb x ditonton','music'],['Belajar menggambar kucing','Kreasi Anak','8rb x ditonton','brush'],['Eksperimen gunung meletus','Sains Seru','20rb x ditonton','flask']];
+  return `<div style="display:flex;align-items:center;gap:12px;padding:10px 12px"><div style="width:30px;height:22px;border-radius:6px;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px">${ic(s.i)}</div><b style="font-size:16px;flex:1">${A().n}</b>${P('lonceng','','font-size:19px')}${P('cari','','font-size:19px')}</div>
+  <div style="display:flex;gap:6px;padding:0 12px 10px">${['Semua','Lagu','Kartun','Belajar'].map((x,k)=>`<span style="padding:4px 10px;border-radius:8px;font-size:12px;${k==0?'background:#1a1a1a;color:#fff':'background:#EFEFEF'}">${x}</span>`).join('')}</div>
+  <div style="flex:1;overflow:hidden">${v.map(x=>`<div style="margin-bottom:8px"><div style="height:120px;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center;font-size:40px;position:relative">${ic(x[3])}<span style="position:absolute;right:8px;bottom:6px;background:#2C2C2C;color:#fff;font-size:11px;padding:1px 5px;border-radius:4px">4:20</span></div><div style="display:flex;gap:8px;padding:8px 12px"><div style="width:28px;height:28px;border-radius:50%;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">${x[1][0]}</div><div style="flex:1"><div style="font-weight:600">${x[0]}</div><div style="font-size:11px;color:#878787">${x[1]} · ${x[2]}</div></div></div></div>`).join('')}</div>
+  <div class="nav">${NI('beranda','Beranda',c)}${NI('pendek','Pendek')}${NI('unggah','','','font-size:30px')}${NI('langganan','Langganan')}${FIX('user-circle','Kamu')}</div>`;
+}
+function foto(c){
+  const st=['Kamu','Rina','Doni','Ayu','Tono'];
+  return `<div style="display:flex;align-items:center;gap:14px;padding:12px 12px 8px"><b style="font-size:19px;flex:1;color:${c}">${A().n}</b>${P('notif','','font-size:22px')}${P('pesan','','font-size:22px')}</div>
+  <div style="display:flex;gap:10px;padding:4px 12px 10px;border-bottom:1px solid #eee">${st.map((x,k)=>`<div style="text-align:center;font-size:11px"><div style="width:44px;height:44px;border-radius:50%;border:2px solid ${k==0?'#ddd':c};padding:2px"><div style="width:100%;height:100%;border-radius:50%;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center;font-weight:600">${x[0]}</div></div>${x}</div>`).join('')}</div>
+  <div style="flex:1;overflow:hidden"><div style="display:flex;align-items:center;gap:8px;padding:8px 12px"><div style="width:28px;height:28px;border-radius:50%;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center;font-size:12px">R</div><b style="flex:1">rina_kelas2</b>${ic('dots')}</div>
+  <div style="height:170px;background:${c}22;color:${c};display:flex;align-items:center;justify-content:center;font-size:48px">${ic('photo')}</div>
+  <div style="display:flex;gap:14px;padding:8px 12px;font-size:21px">${ic('heart','color:'+c)}${ic('message-circle')}${ic('send')}<span style="flex:1"></span>${ic('bookmark')}</div>
+  <div style="padding:0 12px;font-size:12px"><b>120 suka</b><br><b>rina_kelas2</b> Hasil prakarya kelas hari ini</div></div>
+  <div class="nav">${NI('beranda','',c)}${NI('cari','')}${NI('unggah','')}${NI('video','')}${FIX('user-circle','')}</div>`;
+}
+function editor(){
+  const pt=part(s.sel), v=s.p[s.sel]||{};
+  return `<div class="row" style="margin-bottom:14px">${A().parts.map(x=>`<button class="kbtn pc ${s.sel==x[0]?'on':''}" data-sel="${x[0]}">${x[1]}</button>`).join('')}</div>
+  <p class="small-lbl">Ikon untuk tombol <b>${pt[1]}</b></p>
+  <div class="row" style="margin-bottom:14px">${pt[3].map(i=>`<button class="kbtn ib ${v.i==i?'on':''}" data-pi="${i}" aria-label="${i}">${ic(i)}</button>`).join('')}</div>
+  <p class="small-lbl">Warna tombol <b>${pt[1]}</b></p>
+  <div class="row" style="align-items:center"><button class="kbtn pc ${!v.c?'on':''}" data-pc="">Bawaan</button>${W.map(w=>SW(w,v.c==w[1],'data-pc')).join('')}</div>`;
+}
+function stars(n){let h='';for(let k=0;k<5;k++)h+=ic('star',`color:${k<n?'#EF9F27':'#D1D1D1'}`);$('stars').innerHTML=h;}
+function score(){
+  const a=A();
+  if(!s.chk){$('skor').textContent='?';$('bar').style.width='0';$('rinci').textContent='Kalau desainmu sudah selesai, tekan Cek skor.';$('hint').textContent='';$('cap').textContent='Mirip aplikasi: ???';stars(0);return;}
+  const ok=a.parts.filter(x=>s.p[x[0]]&&x[2].includes(s.p[x[0]].i));
+  const si=Math.round(ok.length/a.parts.length*60), sg=s.g==a.ans?20:0, sc=s.c==a.c?20:0, tot=si+sg+sc;
+  $('skor').textContent=tot;$('bar').style.width=tot+'%';stars(Math.round(tot/20));
+  $('cap').textContent='Mirip aplikasi: '+(sg?a.ans:'???');
+  const r=(t,v,m)=>`<div style="display:flex;justify-content:space-between;gap:10px"><span>${t}</span><span style="font-weight:600;color:${v==m?'#0F6E56':'#878787'}">${v} / ${m}</span></div>`;
+  $('rinci').innerHTML=r('Tebakan aplikasi',sg,20)+r('Warna utama',sc,20)+r(`Ikon sesuai fungsi (${ok.length} dari ${a.parts.length})`,si,60);
+  const miss=a.parts.filter(x=>!ok.includes(x)).map(x=>x[1]);
+  $('hint').textContent=tot==100?'Sempurna! '+a.why:[sg?'':(s.g=='TikTok'&&s.a=='video'?'Hampir! TikTok videonya tegak memenuhi layar, coba tebak lagi.':'Tebakan aplikasinya belum tepat.'),sc?'':'Warna apa yang biasa dipakai aplikasi ini?',miss.length?'Ikon yang belum pas: '+miss.join(', ')+'.':''].filter(Boolean).join(' ');
+}
+function render(){
+  const a=A(), c=s.c;
+  $('phone').innerHTML=`<div style="height:22px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px"><span>07.00</span><span>${ic('wifi')} ${ic('battery-3')}</span></div>`+({chat,video,foto}[s.a])(c);
+  $('editor').innerHTML=editor();
+  $('warna').innerHTML=W.map(w=>SW(w,s.c==w[1],'data-c')).join('');
+  $('ikon').innerHTML=I.map(i=>`<button class="kbtn ib ${s.i==i?'on':''}" aria-label="${i}" data-i="${i}">${ic(i)}</button>`).join('');
+  $('tile').style.background=c;$('tile').innerHTML=ic(s.i);
+  document.querySelectorAll('#d-apps .ab').forEach(b=>{const on=b.dataset.a==s.a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('#d-quiz .qb').forEach(b=>{
+    const q=b.dataset.q, sel=q==s.g;
+    b.classList.remove('on','ok','no');
+    let icon='';
+    if(sel){if(s.chk){const r=s.g==a.ans;b.classList.add(r?'ok':'no');icon=r?'check':'x';}else{b.classList.add('on');icon='check';}}
+    b.innerHTML=(icon?ic(icon,'font-size:18px'):'')+q;
+    b.setAttribute('aria-pressed',sel);
+  });
+  score();
+}
+const ch=()=>{s.chk=false;$('err').textContent='';};
+$('phone').onclick=e=>{const b=e.target.closest('[data-p]');if(b){s.sel=b.dataset.p;render()}};
+$('editor').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sel){s.sel=b.dataset.sel}
+  else if(b.dataset.pi){s.p[s.sel]={...(s.p[s.sel]||{}),i:b.dataset.pi};ch()}
+  else if(b.dataset.pc!==undefined){s.p[s.sel]={...(s.p[s.sel]||{}),c:b.dataset.pc};ch()}
+  render()};
+$('apps').onclick=e=>{const b=e.target.closest('.ab');if(!b)return;s.a=b.dataset.a;s.p={};s.g=null;s.c='#878787';s.i=A().i;s.sel=A().parts[0][0];ch();render()};
+$('quiz').onclick=e=>{const b=e.target.closest('.qb');if(b){s.g=b.dataset.q;ch();render()}};
+$('warna').onclick=e=>{const b=e.target.closest('.sw');if(b){s.c=b.dataset.c;ch();render()}};
+$('ikon').onclick=e=>{const b=e.target.closest('.ib');if(b){s.i=b.dataset.i;render()}};
+$('cek').onclick=()=>{if(!s.g){$('err').textContent='Pilih dulu tebakan aplikasinya di langkah 2 ya.';return;}s.chk=true;$('err').textContent='';render()};
+render();
+})();
+
+/* ================= MODUL 2: APLIKASI ABSEN ================= */
+(function(){
+const $=id=>document.getElementById('a-'+id);
+const TGL='Sabtu, 19 Desember 2026', JAM='07.00';
+const BG=['#B5D4F4','#9FE1CB','#FAC775','#F4C0D1','#CECBF6','#C0DD97'];
+const ANIM=['Dino','Kucing','Kelinci','Beruang','Panda','Katak'];
+const newAv=old=>{let an;do{an=rnd(ANIM)}while(old&&an==old.an);return{bg:rnd(BG),an}};
+const eyes=(y=28)=>`<circle cx="27" cy="${y}" r="1.9" fill="#2C2C2C"/><circle cx="37" cy="${y}" r="1.9" fill="#2C2C2C"/><circle cx="27.6" cy="${y-0.6}" r="0.6" fill="#fff"/><circle cx="37.6" cy="${y-0.6}" r="0.6" fill="#fff"/>`;
+const smile=(y=34)=>`<path d="M29 ${y} Q32 ${y+3} 35 ${y}" fill="none" stroke="#2C2C2C" stroke-width="1.4" stroke-linecap="round"/>`;
+const blush=`<circle cx="23.5" cy="32" r="2" fill="#F09595" opacity=".55"/><circle cx="40.5" cy="32" r="2" fill="#F09595" opacity=".55"/>`;
+const HEAD={
+ Dino:{c:'#7FBF5A',back:`<path d="M22 19 L25 9 L29 16Z M29 16 L33 6 L36 15Z M36 15 L40 8 L42 19Z" fill="#3B6D11"/>`,head:`<ellipse cx="32" cy="29" rx="14" ry="13" fill="#7FBF5A"/>`,face:`<circle cx="27" cy="27" r="3.6" fill="#fff"/><circle cx="37" cy="27" r="3.6" fill="#fff"/>${eyes(27.5)}<circle cx="30" cy="33" r="0.9" fill="#3B6D11"/><circle cx="34" cy="33" r="0.9" fill="#3B6D11"/>${smile(35)}`},
+ Kucing:{c:'#F0A050',back:`<path d="M19 24 L20 10 L29 17Z M45 24 L44 10 L35 17Z" fill="#F0A050"/><path d="M21.5 20 L22 13 L26.5 17Z M42.5 20 L42 13 L37.5 17Z" fill="#F4C0D1"/>`,head:`<circle cx="32" cy="29" r="13" fill="#F0A050"/>`,face:`${eyes()}<path d="M30.5 31.5 L33.5 31.5 L32 33.2Z" fill="#D4537E"/>${smile(34)}<path d="M20 31 L26 32 M20 34 L26 33.5 M44 31 L38 32 M44 34 L38 33.5" stroke="#854F0B" stroke-width="0.8"/>`},
+ Kelinci:{c:'#EDEDED',back:`<ellipse cx="26" cy="11" rx="4" ry="11" fill="#EDEDED" stroke="#D1D1D1"/><ellipse cx="38" cy="11" rx="4" ry="11" fill="#EDEDED" stroke="#D1D1D1"/><ellipse cx="26" cy="11" rx="2" ry="8" fill="#F4C0D1"/><ellipse cx="38" cy="11" rx="2" ry="8" fill="#F4C0D1"/>`,head:`<circle cx="32" cy="29" r="13" fill="#EDEDED" stroke="#D1D1D1"/>`,face:`${eyes()}<ellipse cx="32" cy="32" rx="1.6" ry="1.2" fill="#D4537E"/><rect x="30.6" y="34" width="2.8" height="2.6" rx="0.6" fill="#fff" stroke="#B3B3B3" stroke-width="0.6"/>${blush}`},
+ Beruang:{c:'#A0704A',back:`<circle cx="21" cy="19" r="5.5" fill="#A0704A"/><circle cx="43" cy="19" r="5.5" fill="#A0704A"/><circle cx="21" cy="19" r="2.8" fill="#D9A77E"/><circle cx="43" cy="19" r="2.8" fill="#D9A77E"/>`,head:`<circle cx="32" cy="29" r="13" fill="#A0704A"/>`,face:`${eyes(27)}<ellipse cx="32" cy="33" rx="6" ry="4.5" fill="#D9A77E"/><ellipse cx="32" cy="31.5" rx="2" ry="1.4" fill="#2C2C2C"/>${smile(33.5)}`},
+ Panda:{c:'#FFFFFF',back:`<circle cx="21" cy="19" r="5.5" fill="#2C2C2C"/><circle cx="43" cy="19" r="5.5" fill="#2C2C2C"/>`,head:`<circle cx="32" cy="29" r="13" fill="#FFFFFF" stroke="#D1D1D1"/>`,face:`<ellipse cx="27" cy="28.5" rx="3.6" ry="4.6" fill="#2C2C2C" transform="rotate(20 27 28.5)"/><ellipse cx="37" cy="28.5" rx="3.6" ry="4.6" fill="#2C2C2C" transform="rotate(-20 37 28.5)"/><circle cx="27.5" cy="28" r="1.2" fill="#fff"/><circle cx="36.5" cy="28" r="1.2" fill="#fff"/><ellipse cx="32" cy="32.5" rx="1.8" ry="1.2" fill="#2C2C2C"/>${smile(34)}`},
+ Katak:{c:'#6CC070',back:`<circle cx="24" cy="19" r="6.5" fill="#6CC070"/><circle cx="40" cy="19" r="6.5" fill="#6CC070"/>`,head:`<ellipse cx="32" cy="30" rx="15" ry="12" fill="#6CC070"/><circle cx="24" cy="19" r="4" fill="#fff"/><circle cx="40" cy="19" r="4" fill="#fff"/>`,face:`<circle cx="24" cy="19.5" r="2" fill="#2C2C2C"/><circle cx="40" cy="19.5" r="2" fill="#2C2C2C"/><path d="M24 32 Q32 38 40 32" fill="none" stroke="#27500A" stroke-width="1.5" stroke-linecap="round"/>${blush}`}
+};
+let uid=0;
+function avatar(a,sz){
+  const id='acl'+(uid++), h=HEAD[a.an];
+  return `<svg width="${sz}" height="${sz}" viewBox="0 0 64 64" role="img" aria-label="${a.an} berseragam SD" style="display:block;flex-shrink:0"><defs><clipPath id="${id}"><circle cx="32" cy="32" r="32"/></clipPath></defs><g clip-path="url(#${id})"><rect width="64" height="64" fill="${a.bg}"/><rect x="27" y="37" width="10" height="11" fill="${h.c}"/><path d="M6 70 Q8 47 32 46 Q56 47 58 70Z" fill="#FFFFFF" stroke="#D1D1D1" stroke-width="1"/><path d="M25 46 L32 53 L39 46" fill="none" stroke="#B3B3B3" stroke-width="1.5"/><path d="M30 51 L34 51 L35.5 61 L32 64 L28.5 61Z" fill="#E24B4A"/>${h.back}${h.head}${h.face}</g></svg>`;
+}
+let s={scr:'form',nama:'',no:'',kls:null,av:newAv(),err:{},list:[],last:null};
+const top=()=>`<div style="height:22px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;background:#1D9E75;color:#fff"><span>${JAM}</span><span>${ic('wifi')} ${ic('battery-3')}</span></div><div style="flex-shrink:0;background:#1D9E75;color:#fff;padding:6px 14px 16px;display:flex;align-items:center;gap:8px">${ic('school','font-size:20px')}<b style="font-size:16px;flex:1">AbsenKu</b>${ic('bell','font-size:18px')}</div>`;
+const info=()=>`<div class="acard" style="padding:8px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div style="font-size:11px;color:#5E5E5E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${TGL}</div><div style="font-size:12px;color:#0F6E56;display:flex;align-items:center;gap:3px;margin-top:2px">${ic('map-pin','font-size:13px')}SDN Dresi Wetan</div></div><span style="font-size:20px;font-weight:600">${JAM}</span></div>`;
+function form(){
+  return top()+`<div style="flex:1;min-height:0;padding:0 12px;margin-top:-8px">${info()}
+  <div class="acard" style="padding:12px">
+    <div style="display:flex;justify-content:center;margin-bottom:10px">${avatar(s.av,56)}</div>
+    <label for="a-nama" class="lb">Nama lengkap</label>
+    <input id="a-nama" class="fld ${s.err.nama?'bad':''}" type="text" maxlength="30" placeholder="Tulis namamu" value="${esc(s.nama)}">
+    <p class="err" id="a-e-nama">${s.err.nama||''}</p>
+    <label for="a-no" class="lb">Nomor absen</label>
+    <input id="a-no" class="fld ${s.err.no?'bad':''}" type="text" inputmode="numeric" maxlength="2" placeholder="Contoh: 12" value="${esc(s.no)}">
+    <p class="err" id="a-e-no">${s.err.no||''}</p>
+    <span class="lb">Kelas</span>
+    <div class="kgrid">${[1,2,3,4,5,6].map(k=>`<button class="kl ${s.kls==k?'on':''}" data-k="${k}" aria-pressed="${s.kls==k}">${k}</button>`).join('')}</div>
+    <p class="err" id="a-e-kls">${s.err.kls||''}</p>
+  </div></div>
+  <div style="flex-shrink:0;padding:8px 12px 12px"><button class="pbtn" data-act="absen">${ic('fingerprint','font-size:17px')}Absen sekarang</button></div>`;
+}
+function done(){
+  const r=s.last;
+  const row=(a,b)=>`<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:8px 0;border-top:1px solid #EFEFEF"><span style="color:#5E5E5E">${a}</span>${b}</div>`;
+  return top()+`<div style="flex:1;min-height:0;padding:0 12px;margin-top:-8px">
+  <div class="acard" style="padding:14px;text-align:center">
+    <div style="width:40px;height:40px;border-radius:50%;background:#1D9E75;color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 6px">${ic('check')}</div>
+    <div style="font-size:16px;font-weight:600;margin-bottom:10px">Absen berhasil!</div>
+    <div style="display:flex;justify-content:center;margin-bottom:6px">${avatar(r.av,72)}</div>
+    <div style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.nama)}</div>
+    <div style="font-size:12px;color:#5E5E5E;margin:2px 0 10px">Kelas ${r.kls} · No. absen ${r.no}</div>
+    ${row('Hari, tanggal',`<b>${TGL}</b>`)}
+    ${row('Jam masuk',`<b>${JAM}</b>`)}
+    ${row('Lokasi','<b>SDN Dresi Wetan</b>')}
+    ${row('Status','<span style="background:#E1F5EE;color:#085041;padding:2px 10px;border-radius:10px">Hadir</span>')}
+  </div></div>
+  <div style="flex-shrink:0;padding:8px 12px 12px"><button class="pbtn" data-act="lagi">${ic('user-plus','font-size:17px')}Absen teman lain</button></div>`;
+}
+function renderList(){
+  $('count').textContent=s.list.length+' siswa';
+  $('list').innerHTML=s.list.length?s.list.map(r=>`<div class="list-row">${avatar(r.av,46)}<div style="flex:1;min-width:0"><div style="font-size:17px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.nama)}</div><div style="font-size:14px;color:#5E5E5E">Kelas ${r.kls} · No. ${r.no}</div></div><span style="font-size:15px;color:#5E5E5E">${JAM}</span></div>`).join(''):`<div style="text-align:center;padding:2rem 0;color:#878787;font-size:17px">${ic('mood-smile','font-size:40px;display:block;margin-bottom:6px;color:#9FE1CB')}Belum ada yang absen.<br>Yuk, absen di HP sebelah!</div>`;
+}
+function render(){$('phone').innerHTML=s.scr=='form'?form():done();renderList();}
+$('phone').addEventListener('input',e=>{
+  const t=e.target, key=t.id=='a-nama'?'nama':t.id=='a-no'?'no':null;
+  if(!key)return;
+  if(key=='no')t.value=t.value.replace(/\D/g,'');
+  s[key]=t.value;
+  if(s.err[key]){s.err[key]='';t.classList.remove('bad');$('e-'+key).textContent=''}
+});
+$('phone').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.k){
+    s.kls=+t.dataset.k;s.err.kls='';
+    $('phone').querySelectorAll('.kl').forEach(b=>{const on=+b.dataset.k==s.kls;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+    $('e-kls').textContent='';
+  }
+  else if(t.dataset.act=='absen'){
+    s.err={};const n=s.nama.trim(), no=parseInt(s.no,10);
+    if(!n)s.err.nama='Tulis namamu dulu ya.';else if(n.length<2)s.err.nama='Nama terlalu pendek.';
+    if(!s.no)s.err.no='Tulis nomor absenmu ya.';else if(isNaN(no)||no<1||no>40)s.err.no='Nomor absen 1 sampai 40.';
+    if(!s.kls)s.err.kls='Pilih kelasmu dulu ya.';
+    if(s.err.nama||s.err.no||s.err.kls){render();return;}
+    s.last={nama:n,no,kls:s.kls,av:s.av};s.list.unshift(s.last);s.scr='done';render();
+  }
+  else if(t.dataset.act=='lagi'){s={...s,scr:'form',nama:'',no:'',kls:null,av:newAv(s.av),err:{}};render();}
+});
+render();
+})();
+</script>
+</body>
+</html>
