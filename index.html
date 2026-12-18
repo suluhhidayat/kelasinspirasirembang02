@@ -24,7 +24,7 @@ button{font-family:inherit}
 .hero p{margin:0 auto 22px;font-size:18px;color:#5E5E5E;max-width:560px}
 .deco{position:absolute;font-size:38px;opacity:.9;animation:float 4s ease-in-out infinite}
 .d1{left:6%;top:24px;color:var(--yellow)}.d2{right:7%;top:30px;color:var(--pink);animation-delay:1s}
-.d3{left:14%;bottom:18px;color:var(--blue);animation-delay:2s;font-size:30px}.d4{right:15%;bottom:14px;color:var(--green);animation-delay:.5s;font-size:30px}
+.d3{left:3%;top:110px;color:var(--blue);animation-delay:2s;font-size:30px}.d4{right:3%;top:115px;color:var(--green);animation-delay:.5s;font-size:30px}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(8deg)}}
 .tabs{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
 .tab{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;padding:12px 22px;border-radius:18px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
@@ -51,7 +51,7 @@ main{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
 .step{margin-bottom:20px}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
-@media (max-width:760px){.grid{grid-template-columns:1fr}.phone-wrap{max-width:330px;margin:0 auto}.deco{display:none}}
+@media (max-width:760px){.tab{font-size:15px;padding:8px 12px;gap:6px}.tab i{font-size:19px}.tabs{gap:8px}.grid{grid-template-columns:1fr}.phone-wrap{max-width:330px;margin:0 auto}.deco{display:none}}
 
 /* ===== Tombol pilihan (gaya anak-anak) ===== */
 .kbtn{border:2.5px solid var(--ink);background:#fff;border-radius:14px;box-shadow:3px 3px 0 var(--ink);cursor:pointer;color:var(--ink);transition:transform .1s,box-shadow .1s,background .15s;font-size:15px}
@@ -124,8 +124,21 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
 .chip{font-size:15px;padding:5px 14px;border-radius:12px;border:2px solid var(--ink)}
 .gcard{border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
 .gcard.win{box-shadow:5px 5px 0 var(--ink)}
+.jfld{display:block;width:100%;height:50px;border:3px solid var(--ink);border-radius:14px;padding:0 14px;font-size:18px;font-family:inherit;background:#fff;color:var(--ink);outline:none}
+.jfld:focus{box-shadow:0 0 0 4px var(--yellow)}
 .qrow{display:flex;gap:8px;padding:6px 0;border-top:2px dashed #EAEAEA;font-size:15px}
 @media (max-width:760px){.duo{grid-template-columns:1fr}}
+
+/* ===== Game labirin ===== */
+.lstage{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:center}
+.lboard{position:relative;background:#EEEDFE;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:12px;outline:none}
+.lboard:focus-visible{box-shadow:6px 6px 0 var(--ink),0 0 0 5px var(--yellow)}
+.lboard svg{display:block;width:min(400px,80vw);height:auto}
+#l-pl{transition:transform .12s ease-out}
+.lwin{position:absolute;inset:0;border-radius:19px;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.lpad{display:grid;grid-template-columns:repeat(3,70px);grid-template-rows:repeat(3,70px);gap:8px}
+.lpad .kbtn{width:70px;height:70px;padding:0;font-size:34px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.lstat{display:inline-flex;align-items:center;gap:6px;font-size:16px;padding:6px 14px;border-radius:14px;border:2.5px solid var(--ink);background:#fff}
 </style>
 </head>
 <body>
@@ -141,6 +154,7 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
     <button class="tab on" data-tab="desain" role="tab" aria-selected="true"><i class="ti ti-palette" aria-hidden="true"></i>Desain aplikasimu</button>
     <button class="tab" data-tab="absen" role="tab" aria-selected="false"><i class="ti ti-school" aria-hidden="true"></i>Aplikasi absen</button>
     <button class="tab" data-tab="hitung" role="tab" aria-selected="false"><i class="ti ti-calculator" aria-hidden="true"></i>Lomba hitung</button>
+    <button class="tab" data-tab="labirin" role="tab" aria-selected="false"><i class="ti ti-route" aria-hidden="true"></i>Game labirin</button>
   </nav>
 </header>
 
@@ -231,34 +245,83 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
     </div>
   </section>
 
-  <!-- ================= TAB 3: LOMBA HITUNG ================= -->
+  <!-- ================= TAB 3: LOMBA HITUNG (lewat HP) ================= -->
   <section id="tab-hitung" class="hidden">
     <div class="pcard howto">
       <div class="mascot" style="background:#FAECE7"><i class="ti ti-math-symbols" aria-hidden="true"></i></div>
-      <div><b>Lomba hitung antar kelompok</b><span>Pilih kelas, lalu tiap kelompok tekan Mulai dan jawab 3 soal. Benar paling banyak yang menang. Kalau sama, yang paling cepat!</span></div>
+      <div><b>Lomba hitung lewat HP</b><span>Pilih kelas, lalu tiap kelompok scan QR code dengan HP. Tulis nama kelompok, tekan Start, jawab 5 soal sampai Finish. Setelah itu, guru menulis hasilnya di papan juri.</span></div>
     </div>
-    <div class="pcard" style="margin-bottom:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
-      <p class="step-title" style="margin:0"><span class="num">1</span>Pilih kelas</p>
-      <div class="row" id="h-kelas"></div>
+    <div class="pcard" style="margin-bottom:24px">
+      <p class="step-title"><span class="num">1</span>Pilih kelas, lalu bagikan link ke tiap kelompok</p>
+      <div class="row" id="h-kelas" style="margin-bottom:18px"></div>
+      <div style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+        <div style="background:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px;box-shadow:4px 4px 0 var(--ink)"><div id="h-qr" style="width:200px;height:200px"></div></div>
+        <div style="flex:1;min-width:240px">
+          <div style="font-size:26px;font-weight:600;margin-bottom:4px" id="h-judul">Kelas 1</div>
+          <p style="margin:0 0 10px;font-size:16px;color:#5E5E5E">Scan QR code ini dengan kamera HP, atau buka link berikut:</p>
+          <div id="h-link" style="font-size:15px;background:#F7F3FF;border:2.5px dashed var(--purple);border-radius:12px;padding:10px 12px;word-break:break-all;margin-bottom:12px"></div>
+          <div class="row">
+            <button class="kbtn pc" id="h-salin" style="height:46px;font-size:16px;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-copy" aria-hidden="true"></i>Salin link</button>
+            <a class="kbtn pc" id="h-buka" target="_blank" rel="noopener" style="height:46px;font-size:16px;display:inline-flex;align-items:center;gap:6px;text-decoration:none"><i class="ti ti-external-link" aria-hidden="true"></i>Buka di tab baru</a>
+          </div>
+          <p id="h-salin-info" style="margin:8px 0 0;font-size:14px;color:#0F6E56;min-height:20px"></p>
+        </div>
+      </div>
+    </div>
+    <div class="pcard">
+      <p class="step-title"><span class="num">2</span>Papan juri: tulis hasil dari HP tiap kelompok</p>
+      <div class="duo" style="gap:18px;margin-bottom:16px" id="h-juri"></div>
+      <div class="row" style="align-items:center">
+        <button class="bigbtn" id="h-cek"><i class="ti ti-trophy" aria-hidden="true"></i>Lihat pemenang</button>
+        <button class="kbtn pc" id="h-reset" style="height:46px;font-size:16px;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-eraser" aria-hidden="true"></i>Kosongkan</button>
+      </div>
+      <p id="h-err" style="margin:10px 0 0;font-size:15px;color:#A32D2D;min-height:20px"></p>
+      <div id="h-hasil"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 4: GAME LABIRIN ================= -->
+  <section id="tab-labirin" class="hidden">
+    <div class="pcard howto">
+      <div class="mascot" style="background:#CECBF6"><i class="ti ti-route" aria-hidden="true"></i></div>
+      <div><b>Game labirin</b><span>Bantu kucing sampai ke bintang! Gerakkan pakai tombol panah, tombol arah di layar, atau geser jari di papan.</span></div>
+    </div>
+    <div class="pcard" style="margin-bottom:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="row" id="l-lv">
+        <button class="kbtn pc on" data-n="6" style="height:46px;font-size:17px;padding:0 18px">Mudah</button>
+        <button class="kbtn pc" data-n="9" style="height:46px;font-size:17px;padding:0 18px">Sedang</button>
+        <button class="kbtn pc" data-n="12" style="height:46px;font-size:17px;padding:0 18px">Sulit</button>
+      </div>
       <span style="flex:1"></span>
-      <button class="kbtn pc" id="h-baru" style="height:46px;font-size:16px;padding:0 16px;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-refresh" aria-hidden="true"></i>Soal baru</button>
+      <span class="lstat"><i class="ti ti-shoe" aria-hidden="true"></i><span id="l-langkah">0</span> langkah</span>
+      <span class="lstat"><i class="ti ti-clock" aria-hidden="true"></i><span id="l-waktu">0</span> detik</span>
+      <button class="kbtn pc" id="l-baru" style="height:46px;font-size:16px;padding:0 16px;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-refresh" aria-hidden="true"></i>Labirin baru</button>
     </div>
-    <div class="duo">
-      <div class="phone-wrap"><div class="phone absen hitung" id="h-ph-A" style="--gc:#378ADD"></div></div>
-      <div class="phone-wrap orange"><div class="phone absen hitung" id="h-ph-B" style="--gc:#D85A30"></div></div>
+    <div class="lstage">
+      <div class="lboard" id="l-bw" tabindex="0" aria-label="Papan labirin. Gunakan tombol panah untuk bergerak.">
+        <svg id="l-maze" viewBox="0 0 360 360"></svg>
+        <div class="lwin" id="l-win" style="display:none"></div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div class="lpad" id="l-pad">
+          <span></span><button class="kbtn" data-d="up" aria-label="Atas"><i class="ti ti-arrow-big-up" aria-hidden="true"></i></button><span></span>
+          <button class="kbtn" data-d="left" aria-label="Kiri"><i class="ti ti-arrow-big-left" aria-hidden="true"></i></button><span style="display:flex;align-items:center;justify-content:center;color:var(--purple)"><i class="ti ti-paw" aria-hidden="true" style="font-size:32px"></i></span><button class="kbtn" data-d="right" aria-label="Kanan"><i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
+          <span></span><button class="kbtn" data-d="down" aria-label="Bawah"><i class="ti ti-arrow-big-down" aria-hidden="true"></i></button><span></span>
+        </div>
+      </div>
     </div>
-    <div class="pcard" id="h-res" style="margin-top:26px"></div>
   </section>
 </main>
 
 <footer>Media pembelajaran interaktif · Merancang desain sistem untuk siswa SD</footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 /* ===== Tab ===== */
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
-    ['desain','absen','hitung'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',t.dataset.tab!==n)});
+    ['desain','absen','hitung','labirin'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',t.dataset.tab!==n)});
   });
 });
 const ic=(n,st='')=>`<i class="ti ti-${n}" style="${st}" aria-hidden="true"></i>`;
@@ -472,132 +535,134 @@ $('phone').addEventListener('click',e=>{
 render();
 })();
 
-/* ================= MODUL 3: LOMBA HITUNG ================= */
+/* ================= MODUL 3: LOMBA HITUNG (QR + PAPAN JURI) ================= */
 (function(){
 const $=id=>document.getElementById('h-'+id);
-const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
-const f=n=>Number(n).toLocaleString('id-ID');
-const NM=['Ani','Budi','Sari','Doni','Rina','Tono','Lala','Bima'];
-const IT=['apel','kelereng','permen','buku','pensil','balon'];
-const GENS={
-1:[()=>{const a=r(1,10),b=r(1,10);return{q:`${a} + ${b}`,a:a+b}},
-   ()=>{const a=r(5,20),b=r(1,a-1);return{q:`${a} − ${b}`,a:a-b}},
-   ()=>{const n=rnd(NM),it=rnd(IT);if(Math.random()<.5){const a=r(2,9),b=r(1,9);return{c:1,q:`${n} punya ${a} ${it}. Ibu memberi ${b} ${it} lagi. Berapa ${it} ${n} sekarang?`,a:a+b}}const a=r(6,15),b=r(1,a-1);return{c:1,q:`${n} punya ${a} ${it}. Sebanyak ${b} ${it} diberikan kepada adik. Berapa sisa ${it} ${n}?`,a:a-b}}],
-2:[()=>{const a=r(10,60),b=r(10,39);return{q:`${a} + ${b}`,a:a+b}},
-   ()=>{const a=r(2,5),b=r(1,10);return{q:`${a} × ${b}`,a:a*b}},
-   ()=>{if(Math.random()<.5){const a=r(5,12);return{c:1,q:`Di kelas ada ${a} meja. Setiap meja diduduki 2 siswa. Berapa jumlah siswa di kelas itu?`,a:a*2}}const n=rnd(NM),a=r(30,90),b=r(10,29);return{c:1,q:`${n} punya ${a} kelereng. Sebanyak ${b} kelereng dipinjam teman. Berapa sisa kelereng ${n}?`,a:a-b}}],
-3:[()=>{const a=r(3,9),b=r(3,9);return{q:`${a} × ${b}`,a:a*b}},
-   ()=>{const b=r(2,9),q=r(2,10);return{q:`${b*q} : ${b}`,a:q}},
-   ()=>{if(Math.random()<.5){const a=r(3,9),b=r(4,9);return{c:1,q:`Ibu membeli ${a} kotak kue. Setiap kotak berisi ${b} kue. Berapa jumlah kue semuanya?`,a:a*b}}const b=r(3,6),q=r(3,8);return{c:1,q:`Ada ${b*q} siswa dibagi menjadi ${b} kelompok sama banyak. Berapa siswa di setiap kelompok?`,a:q}}],
-4:[()=>{const a=r(12,49),b=r(2,6);return{q:`${a} × ${b}`,a:a*b}},
-   ()=>{const a=r(300,900),b=r(100,a-50);return{q:`${a} − ${b}`,a:a-b}},
-   ()=>{const n=rnd(NM);if(Math.random()<.5){const k=r(2,5),p=rnd([1000,1500,2000,2500,3000]);return{c:1,q:`${n} membeli ${k} pensil. Harga satu pensil Rp${f(p)}. Berapa rupiah yang harus dibayar? (tulis angkanya saja)`,a:k*p}}const k=r(3,6),s=r(24,32);return{c:1,q:`Sebuah sekolah punya ${k} kelas. Setiap kelas ada ${s} siswa. Berapa jumlah siswa seluruhnya?`,a:k*s}}],
-5:[()=>{const a=r(10,50),b=r(2,9),c=r(2,9);return{q:`${a} + ${b} × ${c}`,a:a+b*c}},
-   ()=>{const p=r(5,15),l=r(3,10);return{q:`Luas persegi panjang dengan panjang ${p} cm dan lebar ${l} cm adalah ... cm²`,a:p*l}},
-   ()=>{const n=r(3,8),e=r(4,12);return{c:1,q:`Pak guru membagikan ${n*e} buku sama banyak kepada ${n} kelompok. Berapa buku yang diterima setiap kelompok?`,a:e}}],
-6:[()=>{const a=r(5,20),b=r(5,20),c=r(2,6);return{q:`(${a} + ${b}) × ${c}`,a:(a+b)*c}},
-   ()=>{const p=rnd([10,20,25,50]),b=r(2,20)*20;return{q:`${p}% dari ${b} = ?`,a:b*p/100}},
-   ()=>{if(Math.random()<.5){const n=rnd(NM),m=r(70,90),d=r(2,8);return{c:1,q:`Nilai ulangan ${n} adalah ${m+d}, ${m-d}, dan ${m}. Berapa nilai rata-ratanya?`,a:m}}const s=r(3,10);return{c:1,q:`Sebuah kotak berbentuk kubus dengan panjang rusuk ${s} cm. Berapa volume kotak itu dalam cm³?`,a:s*s*s}}]
-};
-const GR={A:{name:'Kelompok A',c:'#378ADD',bg:'#E6F1FB',tx:'#0C447C'},B:{name:'Kelompok B',c:'#D85A30',bg:'#FAECE7',tx:'#712B13'}};
-let kelas=1,S={},lastG='A';
-const fresh=()=>({scr:'ready',qs:GENS[kelas].map(g=>g()),i:0,ans:[],cur:'',t0:0,t:0,err:''});
-const fmtT=ms=>(ms/1000).toFixed(1).replace('.',',')+' detik';
-const benar=g=>S[g].qs.filter((q,k)=>S[g].ans[k]===q.a).length;
-const bothDone=()=>S.A.scr=='done'&&S.B.scr=='done';
-function head(g){const G=GR[g];return `<div style="height:22px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;background:${G.c};color:#fff"><span>07.00</span><span>${ic('wifi')} ${ic('battery-3')}</span></div><div style="flex-shrink:0;background:${G.c};color:#fff;padding:6px 14px 12px;display:flex;align-items:center;gap:8px">${ic('calculator','font-size:20px')}<b style="font-size:16px;flex:1">HitungKu</b><span style="background:#fff;color:${G.c};font-size:11px;padding:3px 9px;border-radius:10px;font-weight:600">${G.name}</span></div>`;}
-function phone(g){
-  const G=GR[g],s=S[g];
-  if(s.scr=='ready')return head(g)+`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
-    <div style="width:84px;height:84px;border-radius:24px;background:${G.bg};color:${G.c};display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:14px">${ic('math-symbols')}</div>
-    <div style="font-size:20px;font-weight:600;margin-bottom:4px">${G.name}, siap?</div>
-    <div style="font-size:13px;color:#5E5E5E;margin-bottom:4px">Kelas ${kelas} · 3 soal</div>
-    <div style="font-size:12px;color:#5E5E5E">Jawab dengan benar dan secepat mungkin!</div></div>
-    <div style="padding:12px"><button class="big" data-act="start">${ic('player-play','font-size:18px')}Mulai</button></div>`;
-  if(s.scr=='play'){
-    const q=s.qs[s.i],small=q.c||q.q.length>16;
-    return head(g)+`<div style="flex:1;min-height:0;padding:10px 12px 0;display:flex;flex-direction:column">
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
-      <div style="display:flex;gap:4px;align-items:center">${[0,1,2].map(k=>`<span style="width:${k==s.i?22:8}px;height:8px;border-radius:4px;background:${k<=s.i?G.c:'#D1D1D1'}"></span>`).join('')}<span style="font-size:12px;color:#5E5E5E;margin-left:6px">Soal ${s.i+1} dari 3</span></div>
-      <span style="font-size:12px;color:${G.tx};background:${G.bg};padding:3px 8px;border-radius:10px">${ic('clock','font-size:12px')} <span id="h-t-${g}">${fmtT(Date.now()-s.t0)}</span></span></div>
-    <div style="background:#fff;border:1px solid #EAEAEA;border-radius:12px;padding:12px;min-height:${small?116:92}px;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px">
-      ${q.c?`<span style="align-self:flex-start;font-size:11px;background:#FAEEDA;color:#633806;padding:2px 8px;border-radius:8px;margin-bottom:6px">${ic('book','font-size:11px')} Soal cerita</span>`:''}
-      <div style="font-size:${small?14:30}px;font-weight:${small?400:600};line-height:${small?1.45:1.2};text-align:${small?'left':'center'}">${q.c||q.q.includes('?')||q.q.includes('...')?q.q:q.q+' = ?'}</div></div>
-    <div style="height:46px;border-radius:12px;border:2px solid ${s.err?'#E24B4A':G.c};background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:${s.cur?'#1a1a1a':'#B3B3B3'}">${s.cur||'Jawaban'}</div>
-    <div style="height:16px;font-size:11px;color:#A32D2D;text-align:center;margin-top:2px">${s.err}</div>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-bottom:12px">
-      ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join('')}
-      <button class="key" data-act="del" aria-label="Hapus">${ic('backspace','font-size:20px')}</button>
-      <button class="key" data-k="0">0</button>
-      <button class="key ok" data-act="ok" aria-label="Kirim jawaban">${ic(s.i==2?'flag':'arrow-right','font-size:20px')}</button>
-    </div></div>`;
-  }
-  const done=bothDone(),b=benar(g);
-  return head(g)+`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
-    <div style="width:64px;height:64px;border-radius:50%;background:${G.c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:12px">${ic('check')}</div>
-    <div style="font-size:20px;font-weight:600;margin-bottom:6px">Selesai!</div>
-    <div style="font-size:13px;color:#5E5E5E;margin-bottom:14px">Waktumu ${fmtT(s.t)}</div>
-    ${done?`<div style="background:${G.bg};color:${G.tx};padding:8px 16px;border-radius:12px;font-size:15px;font-weight:600">Benar ${b} dari 3</div>`:`<div style="font-size:13px;color:#5E5E5E">${ic('hourglass','font-size:14px')} Tunggu kelompok lain selesai ya</div>`}
-  </div>`;
-}
-function results(){
-  const el=$('res');
-  const st=g=>({ready:'Belum mulai',play:'Sedang menjawab',done:'Selesai'})[S[g].scr];
-  if(!bothDone()){
-    el.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">${ic('trophy','font-size:28px;color:#EF9F27')}<span style="font-weight:600;font-size:20px">Hasil lomba</span></div>
-    <p style="margin:0 0 12px;font-size:16px;color:#5E5E5E">Hasil akan muncul setelah kedua kelompok selesai menjawab.</p>
-    <div class="row">${['A','B'].map(g=>`<span class="chip" style="background:${GR[g].bg};color:${GR[g].tx}">${GR[g].name}: ${st(g)}</span>`).join('')}</div>`;
-    return;
-  }
-  const bA=benar('A'),bB=benar('B'),tA=S.A.t,tB=S.B.t;
-  let win=null,why='';
-  if(bA!=bB){win=bA>bB?'A':'B';why='Jawaban benarnya lebih banyak.';}
-  else if(tA!=tB){win=tA<tB?'A':'B';why=`Sama-sama benar ${bA} soal, tapi ${GR[win].name} lebih cepat ${fmtT(Math.abs(tA-tB))}.`;}
-  else why='Jumlah benar dan waktunya sama persis.';
-  const nilai=b=>Math.round(b/3*100);
-  const card=g=>{const G=GR[g],s=S[g],b=benar(g),w=win==g;return `<div class="gcard ${w?'win':''}" style="background:${w?G.bg:'#fff'}">
-    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:14px;height:14px;border-radius:50%;background:${G.c};border:2px solid var(--ink)"></span><b style="font-weight:600;font-size:18px;flex:1">${G.name}</b>${w?`<span class="chip" style="background:var(--yellow);font-size:14px">${ic('crown','font-size:15px')} Menang</span>`:''}</div>
-    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:40px;font-weight:600;line-height:1">${nilai(b)}</span><span style="font-size:15px;color:#5E5E5E">nilai · benar ${b}/3 · ${fmtT(s.t)}</span></div>
-    <div style="margin-top:10px">${s.qs.map((q,k)=>{const ok=s.ans[k]===q.a;return `<div class="qrow"><span style="color:${ok?'#0F6E56':'#A32D2D'}">${ic(ok?'circle-check':'circle-x','font-size:19px')}</span><span style="flex:1;color:#5E5E5E">${q.c?'Soal cerita':q.q}</span><span style="font-weight:500">${f(s.ans[k])}${ok?'':` <span style="color:#5E5E5E;font-weight:400">(benar: ${f(q.a)})</span>`}</span></div>`}).join('')}</div></div>`};
-  el.innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap">
-    <div class="mascot" style="width:60px;height:60px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px">${ic('trophy')}</div>
-    <div style="flex:1;min-width:200px"><div style="font-size:26px;font-weight:600">${win?GR[win].name+' menang!':'Hasilnya seri!'}</div><div style="font-size:16px;color:#5E5E5E">${why}</div></div>
-    <button class="bigbtn" id="h-lagi">${ic('refresh')}Main lagi</button></div>
-    <div class="duo" style="gap:16px">${card('A')}${card('B')}</div>`;
-  $('lagi').onclick=reset;
-}
-const renderPhone=g=>{$('ph-'+g).innerHTML=phone(g)};
-function renderAll(){
+const JN=5;
+let kelas=1;
+const link=()=>{try{return new URL('lomba-hitung.html?kelas='+kelas,location.href).href}catch(e){return 'lomba-hitung.html?kelas='+kelas}};
+function renderQR(){
   $('kelas').innerHTML=[1,2,3,4,5,6].map(k=>`<button class="kbtn kc ${k==kelas?'on':''}" data-kl="${k}" aria-pressed="${k==kelas}">${k}</button>`).join('');
-  renderPhone('A');renderPhone('B');results();
+  const u=link();
+  $('judul').textContent='Kelas '+kelas;$('link').textContent=u;$('buka').href=u;$('salin-info').textContent='';
+  const q=$('qr');q.innerHTML='';
+  if(window.QRCode){new QRCode(q,{text:u,width:200,height:200,colorDark:'#2C2C2C',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+  else{q.innerHTML='<div style="height:200px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;color:#878787">QR code butuh internet</div>';}
 }
-function reset(){S={A:fresh(),B:fresh()};renderAll();}
-function press(g,act,k){
-  const s=S[g];lastG=g;
-  if(act=='start'&&s.scr=='ready'){s.scr='play';s.t0=Date.now();renderPhone(g);results();return;}
-  if(s.scr!='play')return;
-  if(k!==undefined&&k!==null){if(s.cur.length<6)s.cur=(s.cur=='0'?'':s.cur)+k;s.err='';}
-  else if(act=='del'){s.cur=s.cur.slice(0,-1);}
-  else if(act=='ok'){
-    if(!s.cur){s.err='Isi jawabannya dulu ya.';renderPhone(g);return;}
-    s.ans.push(parseInt(s.cur,10));s.cur='';s.err='';s.i++;
-    if(s.i>=3){s.scr='done';s.t=Date.now()-s.t0;renderPhone('A');renderPhone('B');results();return;}
+$('kelas').onclick=e=>{const b=e.target.closest('.kc');if(b){kelas=+b.dataset.kl;renderQR()}};
+$('salin').onclick=()=>{const u=link();const ok=()=>{$('salin-info').textContent='Link sudah disalin. Tinggal kirim ke tiap kelompok.'};
+  if(navigator.clipboard){navigator.clipboard.writeText(u).then(ok,()=>{$('salin-info').textContent='Salin manual link di atas ya.'})}else{$('salin-info').textContent='Salin manual link di atas ya.'}};
+
+/* Papan juri */
+const GC=[{c:'#378ADD',bg:'#E6F1FB',tx:'#0C447C'},{c:'#D85A30',bg:'#FAECE7',tx:'#712B13'}];
+let J=[{nama:'',benar:null,waktu:''},{nama:'',benar:null,waktu:''}];
+const fmtT=x=>x.toFixed(1).replace('.',',')+' detik';
+function juri(){
+  $('juri').innerHTML=J.map((g,i)=>`<div class="gcard" style="background:${GC[i].bg}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="width:16px;height:16px;border-radius:50%;background:${GC[i].c};border:2px solid var(--ink)"></span><b style="font-weight:600;font-size:18px">Kelompok ${i+1}</b></div>
+    <label class="small-lbl" for="j-nama-${i}" style="display:block">Nama kelompok</label>
+    <input class="jfld" id="j-nama-${i}" data-i="${i}" data-f="nama" maxlength="24" placeholder="Contoh: Kelompok Harimau" value="${esc(g.nama)}">
+    <p class="small-lbl" style="margin-top:12px">Jumlah benar</p>
+    <div class="row" style="gap:6px">${Array.from({length:JN+1},(_,n)=>n).map(n=>`<button class="kbtn kc ${g.benar===n?'on':''}" style="width:40px;height:44px;font-size:18px" data-i="${i}" data-b="${n}" aria-pressed="${g.benar===n}">${n}</button>`).join('')}</div>
+    <label class="small-lbl" for="j-waktu-${i}" style="display:block;margin-top:12px">Waktu (detik)</label>
+    <input class="jfld" id="j-waktu-${i}" data-i="${i}" data-f="waktu" inputmode="decimal" placeholder="Contoh: 42,5" value="${esc(g.waktu)}" style="max-width:180px">
+  </div>`).join('');
+}
+$('juri').addEventListener('input',e=>{const t=e.target;if(t.dataset.f){J[+t.dataset.i][t.dataset.f]=t.value;$('err').textContent=''}});
+$('juri').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const i=+b.dataset.i;J[i].benar=+b.dataset.b;
+  b.parentNode.querySelectorAll('[data-b]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('err').textContent=''});
+$('cek').onclick=()=>{
+  for(let i=0;i<2;i++){const g=J[i],w=parseFloat(String(g.waktu).replace(',','.'));
+    if(!g.nama.trim()){$('err').textContent=`Tulis nama Kelompok ${i+1} dulu ya.`;return;}
+    if(g.benar===null){$('err').textContent=`Pilih jumlah benar ${g.nama.trim()} dulu ya.`;return;}
+    if(isNaN(w)||w<=0){$('err').textContent=`Tulis waktu ${g.nama.trim()} dalam detik, misalnya 42,5.`;return;}
+    g.w=w;}
+  $('err').textContent='';
+  const [A,B]=J;let win=null,why='';
+  if(A.benar!=B.benar){win=A.benar>B.benar?0:1;why='Jawaban benarnya lebih banyak.';}
+  else if(A.w!=B.w){win=A.w<B.w?0:1;why=`Sama-sama benar ${A.benar} soal, tapi ${esc(J[win].nama.trim())} lebih cepat ${fmtT(Math.abs(A.w-B.w))}.`;}
+  else why='Jumlah benar dan waktunya sama persis.';
+  const card=i=>{const g=J[i],w=win===i;return `<div class="gcard ${w?'win':''}" style="background:${w?GC[i].bg:'#fff'}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:14px;height:14px;border-radius:50%;background:${GC[i].c};border:2px solid var(--ink)"></span><b style="font-weight:600;font-size:18px;flex:1">${esc(g.nama.trim())}</b>${w?`<span class="chip" style="background:var(--yellow);font-size:14px"><i class="ti ti-crown" aria-hidden="true"></i> Menang</span>`:''}</div>
+    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:40px;font-weight:600;line-height:1">${Math.round(g.benar/JN*100)}</span><span style="font-size:15px;color:#5E5E5E">nilai · benar ${g.benar}/${JN} · ${fmtT(g.w)}</span></div></div>`};
+  $('hasil').innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin:14px 0 16px;flex-wrap:wrap">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:36px"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+    <div style="flex:1;min-width:200px"><div style="font-size:28px;font-weight:600">${win===null?'Hasilnya seri!':esc(J[win].nama.trim())+' menang!'}</div><div style="font-size:16px;color:#5E5E5E">${why}</div></div></div>
+    <div class="duo" style="gap:16px">${card(0)}${card(1)}</div>`;
+};
+$('reset').onclick=()=>{J=[{nama:'',benar:null,waktu:''},{nama:'',benar:null,waktu:''}];$('hasil').innerHTML='';$('err').textContent='';juri()};
+renderQR();juri();
+})();
+
+/* ================= MODUL 4: GAME LABIRIN ================= */
+(function(){
+const $=id=>document.getElementById('l-'+id);
+const SIZE=360;
+let N=6,C,cells,px,py,steps,t0,tick,done,trail;
+function gen(){
+  cells=Array.from({length:N*N},()=>({n:1,e:1,s:1,w:1,v:0}));
+  const at=(x,y)=>cells[y*N+x],st=[[0,0]];at(0,0).v=1;
+  while(st.length){
+    const [x,y]=st[st.length-1];
+    const nb=[[0,-1,'n','s'],[1,0,'e','w'],[0,1,'s','n'],[-1,0,'w','e']].filter(([dx,dy])=>{const a=x+dx,b=y+dy;return a>=0&&b>=0&&a<N&&b<N&&!at(a,b).v});
+    if(!nb.length){st.pop();continue;}
+    const [dx,dy,w1,w2]=nb[Math.floor(Math.random()*nb.length)];
+    at(x,y)[w1]=0;at(x+dx,y+dy)[w2]=0;at(x+dx,y+dy).v=1;st.push([x+dx,y+dy]);
   }
-  renderPhone(g);
 }
-['A','B'].forEach(g=>$('ph-'+g).addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(g,b.dataset.act,b.dataset.k)}));
-$('kelas').onclick=e=>{const b=e.target.closest('.kc');if(b){kelas=+b.dataset.kl;reset()}};
-$('baru').onclick=reset;
+function star(cx,cy,r){let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;p+=(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)+' '}return p}
+function draw(){
+  C=SIZE/N;const w=Math.max(2.5,C*.09),r=C*.36;
+  let s=`<rect width="${SIZE}" height="${SIZE}" rx="8" fill="#FFFFFF"/><g id="l-trail"></g>`;
+  s+=`<rect x="${(N-1)*C+3}" y="${(N-1)*C+3}" width="${C-6}" height="${C-6}" rx="8" fill="#FAEEDA"/><polygon points="${star((N-.5)*C,(N-.5)*C,C*.36)}" fill="#EF9F27" stroke="#BA7517" stroke-width="1.5" stroke-linejoin="round"/>`;
+  s+=`<g stroke="#534AB7" stroke-width="${w}" stroke-linecap="round">`;
+  cells.forEach((c,i)=>{const x=(i%N)*C,y=Math.floor(i/N)*C;
+    if(c.n)s+=`<line x1="${x}" y1="${y}" x2="${x+C}" y2="${y}"/>`;
+    if(c.w)s+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+C}"/>`;
+    if(c.s&&Math.floor(i/N)==N-1)s+=`<line x1="${x}" y1="${y+C}" x2="${x+C}" y2="${y+C}"/>`;
+    if(c.e&&i%N==N-1)s+=`<line x1="${x+C}" y1="${y}" x2="${x+C}" y2="${y+C}"/>`;});
+  s+=`</g><g id="l-pl"><g transform="translate(${C/2},${C/2})">
+    <path d="M${-r*.85},${-r*.35} L${-r*.75},${-r*1.15} L${-r*.2},${-r*.8}Z M${r*.85},${-r*.35} L${r*.75},${-r*1.15} L${r*.2},${-r*.8}Z" fill="#F0A050"/>
+    <circle r="${r}" fill="#F0A050"/>
+    <circle cx="${-r*.36}" cy="${-r*.1}" r="${r*.13}" fill="#2C2C2C"/><circle cx="${r*.36}" cy="${-r*.1}" r="${r*.13}" fill="#2C2C2C"/>
+    <path d="M${-r*.12},${r*.18} L${r*.12},${r*.18} L0,${r*.33}Z" fill="#D4537E"/>
+    <path d="M${-r*.25},${r*.42} Q0,${r*.62} ${r*.25},${r*.42}" fill="none" stroke="#2C2C2C" stroke-width="${Math.max(1,r*.08)}" stroke-linecap="round"/>
+  </g></g>`;
+  $('maze').innerHTML=s;
+}
+function place(){const p=$('pl');p.setAttribute('transform',`translate(${px*C},${py*C})`);p.style.transform=`translate(${px*C}px,${py*C}px)`;}
+function addTrail(x,y){const k=x+','+y;if(trail.has(k))return;trail.add(k);
+  $('trail').insertAdjacentHTML('beforeend',`<circle cx="${(x+.5)*C}" cy="${(y+.5)*C}" r="${C*.12}" fill="#CECBF6"/>`);}
+function start(){
+  gen();px=0;py=0;steps=0;t0=0;done=false;trail=new Set();clearInterval(tick);
+  $('langkah').textContent='0';$('waktu').textContent='0';$('win').style.display='none';
+  draw();place();
+  document.querySelectorAll('#l-lv .pc').forEach(b=>{const on=+b.dataset.n==N;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+}
+function move(d){
+  if(done)return;
+  const c=cells[py*N+px],D={up:[0,-1,'n'],down:[0,1,'s'],left:[-1,0,'w'],right:[1,0,'e']}[d];
+  if(!D||c[D[2]]){$('bw').animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:160});return;}
+  if(!t0){t0=Date.now();tick=setInterval(()=>{$('waktu').textContent=Math.floor((Date.now()-t0)/1000)},250);}
+  addTrail(px,py);px+=D[0];py+=D[1];steps++;$('langkah').textContent=steps;place();
+  if(px==N-1&&py==N-1){done=true;clearInterval(tick);const t=((Date.now()-t0)/1000).toFixed(1).replace('.',',');
+    setTimeout(()=>{$('win').innerHTML=`<div style="width:84px;height:84px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:48px;margin-bottom:8px"><i class="ti ti-trophy" aria-hidden="true"></i></div><div style="font-size:32px;font-weight:600;margin-bottom:4px">Hore, berhasil!</div><div style="font-size:18px;color:#5E5E5E;margin-bottom:16px">${steps} langkah · ${t} detik</div><button class="bigbtn" id="l-lagi"><i class="ti ti-refresh" aria-hidden="true"></i>Main lagi</button>`;$('win').style.display='flex';$('lagi').onclick=()=>{start();$('bw').focus()};},250);}
+}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(b)move(b.dataset.d)};
+$('lv').onclick=e=>{const b=e.target.closest('.pc');if(b){N=+b.dataset.n;start();$('bw').focus()}};
+$('baru').onclick=()=>{start();$('bw').focus()};
+$('bw').onclick=()=>$('bw').focus();
 document.addEventListener('keydown',e=>{
-  if(document.getElementById('tab-hitung').classList.contains('hidden'))return;
+  if(document.getElementById('tab-labirin').classList.contains('hidden'))return;
   if(e.target.tagName=='INPUT')return;
-  const g=S[lastG].scr=='play'?lastG:(S.A.scr=='play'?'A':S.B.scr=='play'?'B':null);if(!g)return;
-  if(/^[0-9]$/.test(e.key))press(g,null,e.key);
-  else if(e.key=='Backspace'){e.preventDefault();press(g,'del');}
-  else if(e.key=='Enter'){e.preventDefault();press(g,'ok');}
+  const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
+  if(k){e.preventDefault();move(k)}
 });
-setInterval(()=>{['A','B'].forEach(g=>{if(S[g].scr=='play'){const el=document.getElementById('h-t-'+g);if(el)el.textContent=fmtT(Date.now()-S[g].t0)}})},100);
-reset();
+let sx=0,sy=0;
+$('bw').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('bw').addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+$('bw').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+start();
 })();
 </script>
 </body>
