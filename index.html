@@ -37,6 +37,7 @@ button{font-family:inherit}
 main{max-width:1000px;margin:0 auto;padding:10px 16px 40px}
 .pcard{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 var(--ink);padding:20px 22px}
 .howto{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px;padding:14px 18px}
+.howto>div:last-child{flex:1;min-width:200px}
 .howto .mascot{width:50px;height:50px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:28px;flex-shrink:0}
 .howto b{font-size:18px;font-weight:600;display:block}
 .howto span{font-size:15px;color:#5E5E5E}
@@ -106,6 +107,25 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
 .list-row{display:flex;align-items:center;gap:12px;padding:10px 0}
 .list-row+.list-row{border-top:2px dashed #EAEAEA}
 .badge{font-size:14px;padding:4px 12px;border-radius:12px;background:#E1F5EE;color:#085041;border:2px solid var(--green)}
+
+/* ===== Lomba hitung ===== */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.phone-wrap.orange{background:#FAECE7}
+.kc{width:48px;height:48px;font-size:20px;font-weight:600;padding:0}
+.phone.hitung button{all:unset;box-sizing:border-box;cursor:pointer;font-family:inherit}
+.phone.hitung .key{height:40px;border-radius:10px;background:#fff;border:1px solid #E0E0E0;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:600;color:#1a1a1a;transition:transform .08s,background .15s}
+.phone.hitung .key:hover{background:#EFEFEF}
+.phone.hitung .key:active{transform:scale(.93)}
+.phone.hitung .key.ok{background:var(--gc);color:#fff;border-color:var(--gc)}
+.phone.hitung .key.ok:hover{filter:brightness(.92)}
+.phone.hitung .big{height:46px;width:100%;border-radius:12px;background:var(--gc);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;font-weight:600;transition:transform .08s}
+.phone.hitung .big:hover{filter:brightness(.92)}
+.phone.hitung .big:active{transform:scale(.98)}
+.chip{font-size:15px;padding:5px 14px;border-radius:12px;border:2px solid var(--ink)}
+.gcard{border:3px solid var(--ink);border-radius:18px;padding:14px 16px}
+.gcard.win{box-shadow:5px 5px 0 var(--ink)}
+.qrow{display:flex;gap:8px;padding:6px 0;border-top:2px dashed #EAEAEA;font-size:15px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -120,6 +140,7 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
   <nav class="tabs" role="tablist">
     <button class="tab on" data-tab="desain" role="tab" aria-selected="true"><i class="ti ti-palette" aria-hidden="true"></i>Desain aplikasimu</button>
     <button class="tab" data-tab="absen" role="tab" aria-selected="false"><i class="ti ti-school" aria-hidden="true"></i>Aplikasi absen</button>
+    <button class="tab" data-tab="hitung" role="tab" aria-selected="false"><i class="ti ti-calculator" aria-hidden="true"></i>Lomba hitung</button>
   </nav>
 </header>
 
@@ -209,6 +230,25 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
       </div>
     </div>
   </section>
+
+  <!-- ================= TAB 3: LOMBA HITUNG ================= -->
+  <section id="tab-hitung" class="hidden">
+    <div class="pcard howto">
+      <div class="mascot" style="background:#FAECE7"><i class="ti ti-math-symbols" aria-hidden="true"></i></div>
+      <div><b>Lomba hitung antar kelompok</b><span>Pilih kelas, lalu tiap kelompok tekan Mulai dan jawab 3 soal. Benar paling banyak yang menang. Kalau sama, yang paling cepat!</span></div>
+    </div>
+    <div class="pcard" style="margin-bottom:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+      <p class="step-title" style="margin:0"><span class="num">1</span>Pilih kelas</p>
+      <div class="row" id="h-kelas"></div>
+      <span style="flex:1"></span>
+      <button class="kbtn pc" id="h-baru" style="height:46px;font-size:16px;padding:0 16px;display:inline-flex;align-items:center;gap:6px"><i class="ti ti-refresh" aria-hidden="true"></i>Soal baru</button>
+    </div>
+    <div class="duo">
+      <div class="phone-wrap"><div class="phone absen hitung" id="h-ph-A" style="--gc:#378ADD"></div></div>
+      <div class="phone-wrap orange"><div class="phone absen hitung" id="h-ph-B" style="--gc:#D85A30"></div></div>
+    </div>
+    <div class="pcard" id="h-res" style="margin-top:26px"></div>
+  </section>
 </main>
 
 <footer>Media pembelajaran interaktif · Merancang desain sistem untuk siswa SD</footer>
@@ -218,8 +258,7 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
-    document.getElementById('tab-desain').classList.toggle('hidden',t.dataset.tab!=='desain');
-    document.getElementById('tab-absen').classList.toggle('hidden',t.dataset.tab!=='absen');
+    ['desain','absen','hitung'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',t.dataset.tab!==n)});
   });
 });
 const ic=(n,st='')=>`<i class="ti ti-${n}" style="${st}" aria-hidden="true"></i>`;
@@ -431,6 +470,134 @@ $('phone').addEventListener('click',e=>{
   else if(t.dataset.act=='lagi'){s={...s,scr:'form',nama:'',no:'',kls:null,av:newAv(s.av),err:{}};render();}
 });
 render();
+})();
+
+/* ================= MODUL 3: LOMBA HITUNG ================= */
+(function(){
+const $=id=>document.getElementById('h-'+id);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const f=n=>Number(n).toLocaleString('id-ID');
+const NM=['Ani','Budi','Sari','Doni','Rina','Tono','Lala','Bima'];
+const IT=['apel','kelereng','permen','buku','pensil','balon'];
+const GENS={
+1:[()=>{const a=r(1,10),b=r(1,10);return{q:`${a} + ${b}`,a:a+b}},
+   ()=>{const a=r(5,20),b=r(1,a-1);return{q:`${a} − ${b}`,a:a-b}},
+   ()=>{const n=rnd(NM),it=rnd(IT);if(Math.random()<.5){const a=r(2,9),b=r(1,9);return{c:1,q:`${n} punya ${a} ${it}. Ibu memberi ${b} ${it} lagi. Berapa ${it} ${n} sekarang?`,a:a+b}}const a=r(6,15),b=r(1,a-1);return{c:1,q:`${n} punya ${a} ${it}. Sebanyak ${b} ${it} diberikan kepada adik. Berapa sisa ${it} ${n}?`,a:a-b}}],
+2:[()=>{const a=r(10,60),b=r(10,39);return{q:`${a} + ${b}`,a:a+b}},
+   ()=>{const a=r(2,5),b=r(1,10);return{q:`${a} × ${b}`,a:a*b}},
+   ()=>{if(Math.random()<.5){const a=r(5,12);return{c:1,q:`Di kelas ada ${a} meja. Setiap meja diduduki 2 siswa. Berapa jumlah siswa di kelas itu?`,a:a*2}}const n=rnd(NM),a=r(30,90),b=r(10,29);return{c:1,q:`${n} punya ${a} kelereng. Sebanyak ${b} kelereng dipinjam teman. Berapa sisa kelereng ${n}?`,a:a-b}}],
+3:[()=>{const a=r(3,9),b=r(3,9);return{q:`${a} × ${b}`,a:a*b}},
+   ()=>{const b=r(2,9),q=r(2,10);return{q:`${b*q} : ${b}`,a:q}},
+   ()=>{if(Math.random()<.5){const a=r(3,9),b=r(4,9);return{c:1,q:`Ibu membeli ${a} kotak kue. Setiap kotak berisi ${b} kue. Berapa jumlah kue semuanya?`,a:a*b}}const b=r(3,6),q=r(3,8);return{c:1,q:`Ada ${b*q} siswa dibagi menjadi ${b} kelompok sama banyak. Berapa siswa di setiap kelompok?`,a:q}}],
+4:[()=>{const a=r(12,49),b=r(2,6);return{q:`${a} × ${b}`,a:a*b}},
+   ()=>{const a=r(300,900),b=r(100,a-50);return{q:`${a} − ${b}`,a:a-b}},
+   ()=>{const n=rnd(NM);if(Math.random()<.5){const k=r(2,5),p=rnd([1000,1500,2000,2500,3000]);return{c:1,q:`${n} membeli ${k} pensil. Harga satu pensil Rp${f(p)}. Berapa rupiah yang harus dibayar? (tulis angkanya saja)`,a:k*p}}const k=r(3,6),s=r(24,32);return{c:1,q:`Sebuah sekolah punya ${k} kelas. Setiap kelas ada ${s} siswa. Berapa jumlah siswa seluruhnya?`,a:k*s}}],
+5:[()=>{const a=r(10,50),b=r(2,9),c=r(2,9);return{q:`${a} + ${b} × ${c}`,a:a+b*c}},
+   ()=>{const p=r(5,15),l=r(3,10);return{q:`Luas persegi panjang dengan panjang ${p} cm dan lebar ${l} cm adalah ... cm²`,a:p*l}},
+   ()=>{const n=r(3,8),e=r(4,12);return{c:1,q:`Pak guru membagikan ${n*e} buku sama banyak kepada ${n} kelompok. Berapa buku yang diterima setiap kelompok?`,a:e}}],
+6:[()=>{const a=r(5,20),b=r(5,20),c=r(2,6);return{q:`(${a} + ${b}) × ${c}`,a:(a+b)*c}},
+   ()=>{const p=rnd([10,20,25,50]),b=r(2,20)*20;return{q:`${p}% dari ${b} = ?`,a:b*p/100}},
+   ()=>{if(Math.random()<.5){const n=rnd(NM),m=r(70,90),d=r(2,8);return{c:1,q:`Nilai ulangan ${n} adalah ${m+d}, ${m-d}, dan ${m}. Berapa nilai rata-ratanya?`,a:m}}const s=r(3,10);return{c:1,q:`Sebuah kotak berbentuk kubus dengan panjang rusuk ${s} cm. Berapa volume kotak itu dalam cm³?`,a:s*s*s}}]
+};
+const GR={A:{name:'Kelompok A',c:'#378ADD',bg:'#E6F1FB',tx:'#0C447C'},B:{name:'Kelompok B',c:'#D85A30',bg:'#FAECE7',tx:'#712B13'}};
+let kelas=1,S={},lastG='A';
+const fresh=()=>({scr:'ready',qs:GENS[kelas].map(g=>g()),i:0,ans:[],cur:'',t0:0,t:0,err:''});
+const fmtT=ms=>(ms/1000).toFixed(1).replace('.',',')+' detik';
+const benar=g=>S[g].qs.filter((q,k)=>S[g].ans[k]===q.a).length;
+const bothDone=()=>S.A.scr=='done'&&S.B.scr=='done';
+function head(g){const G=GR[g];return `<div style="height:22px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:11px;background:${G.c};color:#fff"><span>07.00</span><span>${ic('wifi')} ${ic('battery-3')}</span></div><div style="flex-shrink:0;background:${G.c};color:#fff;padding:6px 14px 12px;display:flex;align-items:center;gap:8px">${ic('calculator','font-size:20px')}<b style="font-size:16px;flex:1">HitungKu</b><span style="background:#fff;color:${G.c};font-size:11px;padding:3px 9px;border-radius:10px;font-weight:600">${G.name}</span></div>`;}
+function phone(g){
+  const G=GR[g],s=S[g];
+  if(s.scr=='ready')return head(g)+`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+    <div style="width:84px;height:84px;border-radius:24px;background:${G.bg};color:${G.c};display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:14px">${ic('math-symbols')}</div>
+    <div style="font-size:20px;font-weight:600;margin-bottom:4px">${G.name}, siap?</div>
+    <div style="font-size:13px;color:#5E5E5E;margin-bottom:4px">Kelas ${kelas} · 3 soal</div>
+    <div style="font-size:12px;color:#5E5E5E">Jawab dengan benar dan secepat mungkin!</div></div>
+    <div style="padding:12px"><button class="big" data-act="start">${ic('player-play','font-size:18px')}Mulai</button></div>`;
+  if(s.scr=='play'){
+    const q=s.qs[s.i],small=q.c||q.q.length>16;
+    return head(g)+`<div style="flex:1;min-height:0;padding:10px 12px 0;display:flex;flex-direction:column">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <div style="display:flex;gap:4px;align-items:center">${[0,1,2].map(k=>`<span style="width:${k==s.i?22:8}px;height:8px;border-radius:4px;background:${k<=s.i?G.c:'#D1D1D1'}"></span>`).join('')}<span style="font-size:12px;color:#5E5E5E;margin-left:6px">Soal ${s.i+1} dari 3</span></div>
+      <span style="font-size:12px;color:${G.tx};background:${G.bg};padding:3px 8px;border-radius:10px">${ic('clock','font-size:12px')} <span id="h-t-${g}">${fmtT(Date.now()-s.t0)}</span></span></div>
+    <div style="background:#fff;border:1px solid #EAEAEA;border-radius:12px;padding:12px;min-height:${small?116:92}px;display:flex;flex-direction:column;justify-content:center;margin-bottom:8px">
+      ${q.c?`<span style="align-self:flex-start;font-size:11px;background:#FAEEDA;color:#633806;padding:2px 8px;border-radius:8px;margin-bottom:6px">${ic('book','font-size:11px')} Soal cerita</span>`:''}
+      <div style="font-size:${small?14:30}px;font-weight:${small?400:600};line-height:${small?1.45:1.2};text-align:${small?'left':'center'}">${q.c||q.q.includes('?')||q.q.includes('...')?q.q:q.q+' = ?'}</div></div>
+    <div style="height:46px;border-radius:12px;border:2px solid ${s.err?'#E24B4A':G.c};background:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;color:${s.cur?'#1a1a1a':'#B3B3B3'}">${s.cur||'Jawaban'}</div>
+    <div style="height:16px;font-size:11px;color:#A32D2D;text-align:center;margin-top:2px">${s.err}</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto;padding-bottom:12px">
+      ${[1,2,3,4,5,6,7,8,9].map(n=>`<button class="key" data-k="${n}">${n}</button>`).join('')}
+      <button class="key" data-act="del" aria-label="Hapus">${ic('backspace','font-size:20px')}</button>
+      <button class="key" data-k="0">0</button>
+      <button class="key ok" data-act="ok" aria-label="Kirim jawaban">${ic(s.i==2?'flag':'arrow-right','font-size:20px')}</button>
+    </div></div>`;
+  }
+  const done=bothDone(),b=benar(g);
+  return head(g)+`<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
+    <div style="width:64px;height:64px;border-radius:50%;background:${G.c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:36px;margin-bottom:12px">${ic('check')}</div>
+    <div style="font-size:20px;font-weight:600;margin-bottom:6px">Selesai!</div>
+    <div style="font-size:13px;color:#5E5E5E;margin-bottom:14px">Waktumu ${fmtT(s.t)}</div>
+    ${done?`<div style="background:${G.bg};color:${G.tx};padding:8px 16px;border-radius:12px;font-size:15px;font-weight:600">Benar ${b} dari 3</div>`:`<div style="font-size:13px;color:#5E5E5E">${ic('hourglass','font-size:14px')} Tunggu kelompok lain selesai ya</div>`}
+  </div>`;
+}
+function results(){
+  const el=$('res');
+  const st=g=>({ready:'Belum mulai',play:'Sedang menjawab',done:'Selesai'})[S[g].scr];
+  if(!bothDone()){
+    el.innerHTML=`<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">${ic('trophy','font-size:28px;color:#EF9F27')}<span style="font-weight:600;font-size:20px">Hasil lomba</span></div>
+    <p style="margin:0 0 12px;font-size:16px;color:#5E5E5E">Hasil akan muncul setelah kedua kelompok selesai menjawab.</p>
+    <div class="row">${['A','B'].map(g=>`<span class="chip" style="background:${GR[g].bg};color:${GR[g].tx}">${GR[g].name}: ${st(g)}</span>`).join('')}</div>`;
+    return;
+  }
+  const bA=benar('A'),bB=benar('B'),tA=S.A.t,tB=S.B.t;
+  let win=null,why='';
+  if(bA!=bB){win=bA>bB?'A':'B';why='Jawaban benarnya lebih banyak.';}
+  else if(tA!=tB){win=tA<tB?'A':'B';why=`Sama-sama benar ${bA} soal, tapi ${GR[win].name} lebih cepat ${fmtT(Math.abs(tA-tB))}.`;}
+  else why='Jumlah benar dan waktunya sama persis.';
+  const nilai=b=>Math.round(b/3*100);
+  const card=g=>{const G=GR[g],s=S[g],b=benar(g),w=win==g;return `<div class="gcard ${w?'win':''}" style="background:${w?G.bg:'#fff'}">
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><span style="width:14px;height:14px;border-radius:50%;background:${G.c};border:2px solid var(--ink)"></span><b style="font-weight:600;font-size:18px;flex:1">${G.name}</b>${w?`<span class="chip" style="background:var(--yellow);font-size:14px">${ic('crown','font-size:15px')} Menang</span>`:''}</div>
+    <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:40px;font-weight:600;line-height:1">${nilai(b)}</span><span style="font-size:15px;color:#5E5E5E">nilai · benar ${b}/3 · ${fmtT(s.t)}</span></div>
+    <div style="margin-top:10px">${s.qs.map((q,k)=>{const ok=s.ans[k]===q.a;return `<div class="qrow"><span style="color:${ok?'#0F6E56':'#A32D2D'}">${ic(ok?'circle-check':'circle-x','font-size:19px')}</span><span style="flex:1;color:#5E5E5E">${q.c?'Soal cerita':q.q}</span><span style="font-weight:500">${f(s.ans[k])}${ok?'':` <span style="color:#5E5E5E;font-weight:400">(benar: ${f(q.a)})</span>`}</span></div>`}).join('')}</div></div>`};
+  el.innerHTML=`<div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap">
+    <div class="mascot" style="width:60px;height:60px;border-radius:50%;background:var(--yellow);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font-size:34px">${ic('trophy')}</div>
+    <div style="flex:1;min-width:200px"><div style="font-size:26px;font-weight:600">${win?GR[win].name+' menang!':'Hasilnya seri!'}</div><div style="font-size:16px;color:#5E5E5E">${why}</div></div>
+    <button class="bigbtn" id="h-lagi">${ic('refresh')}Main lagi</button></div>
+    <div class="duo" style="gap:16px">${card('A')}${card('B')}</div>`;
+  $('lagi').onclick=reset;
+}
+const renderPhone=g=>{$('ph-'+g).innerHTML=phone(g)};
+function renderAll(){
+  $('kelas').innerHTML=[1,2,3,4,5,6].map(k=>`<button class="kbtn kc ${k==kelas?'on':''}" data-kl="${k}" aria-pressed="${k==kelas}">${k}</button>`).join('');
+  renderPhone('A');renderPhone('B');results();
+}
+function reset(){S={A:fresh(),B:fresh()};renderAll();}
+function press(g,act,k){
+  const s=S[g];lastG=g;
+  if(act=='start'&&s.scr=='ready'){s.scr='play';s.t0=Date.now();renderPhone(g);results();return;}
+  if(s.scr!='play')return;
+  if(k!==undefined&&k!==null){if(s.cur.length<6)s.cur=(s.cur=='0'?'':s.cur)+k;s.err='';}
+  else if(act=='del'){s.cur=s.cur.slice(0,-1);}
+  else if(act=='ok'){
+    if(!s.cur){s.err='Isi jawabannya dulu ya.';renderPhone(g);return;}
+    s.ans.push(parseInt(s.cur,10));s.cur='';s.err='';s.i++;
+    if(s.i>=3){s.scr='done';s.t=Date.now()-s.t0;renderPhone('A');renderPhone('B');results();return;}
+  }
+  renderPhone(g);
+}
+['A','B'].forEach(g=>$('ph-'+g).addEventListener('click',e=>{const b=e.target.closest('button');if(b)press(g,b.dataset.act,b.dataset.k)}));
+$('kelas').onclick=e=>{const b=e.target.closest('.kc');if(b){kelas=+b.dataset.kl;reset()}};
+$('baru').onclick=reset;
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('tab-hitung').classList.contains('hidden'))return;
+  if(e.target.tagName=='INPUT')return;
+  const g=S[lastG].scr=='play'?lastG:(S.A.scr=='play'?'A':S.B.scr=='play'?'B':null);if(!g)return;
+  if(/^[0-9]$/.test(e.key))press(g,null,e.key);
+  else if(e.key=='Backspace'){e.preventDefault();press(g,'del');}
+  else if(e.key=='Enter'){e.preventDefault();press(g,'ok');}
+});
+setInterval(()=>{['A','B'].forEach(g=>{if(S[g].scr=='play'){const el=document.getElementById('h-t-'+g);if(el)el.textContent=fmtT(Date.now()-S[g].t0)}})},100);
+reset();
 })();
 </script>
 </body>
