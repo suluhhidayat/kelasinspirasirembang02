@@ -24,10 +24,10 @@ button{font-family:inherit}
 .hero p{margin:0 auto 22px;font-size:18px;color:#5E5E5E;max-width:560px}
 .deco{position:absolute;font-size:38px;opacity:.9;animation:float 4s ease-in-out infinite}
 .d1{left:6%;top:24px;color:var(--yellow)}.d2{right:7%;top:30px;color:var(--pink);animation-delay:1s}
-.d3{left:3%;top:110px;color:var(--blue);animation-delay:2s;font-size:30px}.d4{right:3%;top:115px;color:var(--green);animation-delay:.5s;font-size:30px}
+.d3{left:4%;top:78px;color:var(--blue);animation-delay:2s;font-size:30px}.d4{right:4%;top:84px;color:var(--green);animation-delay:.5s;font-size:30px}
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(8deg)}}
 .tabs{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.tab{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;padding:12px 22px;border-radius:18px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
+.tab{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:500;padding:11px 18px;border-radius:18px;border:3px solid var(--ink);background:#fff;box-shadow:4px 4px 0 var(--ink);cursor:pointer;transition:transform .1s,box-shadow .1s,background .15s}
 .tab i{font-size:24px}
 .tab:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:#FFF0C2}
 .tab:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
@@ -138,6 +138,13 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
 .lwin{position:absolute;inset:0;border-radius:19px;background:rgba(255,255,255,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .lpad{display:grid;grid-template-columns:repeat(3,70px);grid-template-rows:repeat(3,70px);gap:8px}
 .lpad .kbtn{width:70px;height:70px;padding:0;font-size:34px;display:flex;align-items:center;justify-content:center;border-radius:18px}
+.uhp{background:#3D4A5C;border:3px solid var(--ink);border-radius:30px;box-shadow:6px 6px 0 var(--ink);padding:18px 18px 22px}
+.ulcd{position:relative;background:#A7B88A;border-radius:10px;padding:8px;outline:none;box-shadow:inset 0 0 0 3px #6E7D58}
+.ulcd:focus-visible{box-shadow:inset 0 0 0 3px #6E7D58,0 0 0 4px var(--yellow)}
+.ulcd canvas{display:block;width:min(380px,76vw);height:auto;image-rendering:pixelated}
+.ubar{display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px;color:#2E3B22;padding:0 2px 6px}
+.uov{position:absolute;inset:36px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#2E3B22;background:rgba(167,184,138,.9);font-family:ui-monospace,Menlo,Consolas,monospace}
+.uov .kbtn{margin-top:14px;height:46px;padding:0 18px;font-size:17px;display:inline-flex;align-items:center;gap:6px;font-family:'Fredoka',system-ui,sans-serif}
 .lstat{display:inline-flex;align-items:center;gap:6px;font-size:16px;padding:6px 14px;border-radius:14px;border:2.5px solid var(--ink);background:#fff}
 </style>
 </head>
@@ -155,6 +162,7 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
     <button class="tab" data-tab="absen" role="tab" aria-selected="false"><i class="ti ti-school" aria-hidden="true"></i>Aplikasi absen</button>
     <button class="tab" data-tab="hitung" role="tab" aria-selected="false"><i class="ti ti-calculator" aria-hidden="true"></i>Lomba hitung</button>
     <button class="tab" data-tab="labirin" role="tab" aria-selected="false"><i class="ti ti-route" aria-hidden="true"></i>Game labirin</button>
+    <button class="tab" data-tab="ular" role="tab" aria-selected="false"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i>Game ular</button>
   </nav>
 </header>
 
@@ -311,6 +319,42 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
       </div>
     </div>
   </section>
+
+  <!-- ================= TAB 5: GAME ULAR ================= -->
+  <section id="tab-ular" class="hidden">
+    <div class="pcard howto">
+      <div class="mascot" style="background:#C0DD97"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i></div>
+      <div><b>Game ular</b><span>Makan apel sebanyak-banyaknya supaya ular makin panjang. Jangan sampai menabrak badanmu sendiri!</span></div>
+    </div>
+    <div class="pcard" style="margin-bottom:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+      <div class="row" id="u-lv">
+        <button class="kbtn pc on" data-l="0" style="height:46px;font-size:17px;padding:0 18px">Mudah</button>
+        <button class="kbtn pc" data-l="1" style="height:46px;font-size:17px;padding:0 18px">Sedang</button>
+        <button class="kbtn pc" data-l="2" style="height:46px;font-size:17px;padding:0 18px">Sulit</button>
+      </div>
+      <span style="flex:1"></span>
+      <span class="lstat"><i class="ti ti-apple" aria-hidden="true"></i><span id="u-apel">0</span> apel</span>
+      <span class="lstat"><i class="ti ti-crown" aria-hidden="true"></i>Rekor <span id="u-rekor">0</span></span>
+    </div>
+    <div class="lstage">
+      <div class="uhp">
+        <div class="ulcd" id="u-lcd" tabindex="0" aria-label="Layar game ular. Gunakan tombol panah untuk bergerak.">
+          <div class="ubar"><span id="u-skor">0000</span><span id="u-mode">MUDAH</span></div>
+          <canvas id="u-cv" width="360" height="360"></canvas>
+          <div class="uov" id="u-ov"></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+        <div class="lpad" id="u-pad">
+          <span></span><button class="kbtn" data-d="up" aria-label="Atas"><i class="ti ti-arrow-big-up" aria-hidden="true"></i></button><span></span>
+          <button class="kbtn" data-d="left" aria-label="Kiri"><i class="ti ti-arrow-big-left" aria-hidden="true"></i></button>
+          <button class="kbtn" data-d="pause" aria-label="Jeda atau lanjut" id="u-pbtn" style="font-size:28px"><i class="ti ti-player-play" aria-hidden="true"></i></button>
+          <button class="kbtn" data-d="right" aria-label="Kanan"><i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
+          <span></span><button class="kbtn" data-d="down" aria-label="Bawah"><i class="ti ti-arrow-big-down" aria-hidden="true"></i></button><span></span>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>Media pembelajaran interaktif · Merancang desain sistem untuk siswa SD</footer>
@@ -321,7 +365,7 @@ footer{text-align:center;font-size:14px;color:#878787;padding:10px 16px 30px}
 document.querySelectorAll('.tab').forEach(function(t){
   t.addEventListener('click',function(){
     document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x===t);x.setAttribute('aria-selected',x===t)});
-    ['desain','absen','hitung','labirin'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',t.dataset.tab!==n)});
+    ['desain','absen','hitung','labirin','ular'].forEach(function(n){document.getElementById('tab-'+n).classList.toggle('hidden',t.dataset.tab!==n)});
   });
 });
 const ic=(n,st='')=>`<i class="ti ti-${n}" style="${st}" aria-hidden="true"></i>`;
@@ -663,6 +707,85 @@ $('bw').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0
 $('bw').addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
 $('bw').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
 start();
+})();
+
+/* ================= MODUL 5: GAME ULAR ================= */
+(function(){
+const $=id=>document.getElementById('u-'+id);
+const G=20,CS=18,INK='#2E3B22',LIGHT='#98A97B',BG='#A7B88A';
+const LV=[{n:'MUDAH',ms:190,wrap:true},{n:'SEDANG',ms:140,wrap:false},{n:'SULIT',ms:95,wrap:false}];
+const cv=$('cv'),x=cv.getContext('2d');
+let lv=0,snake,dir,nextDir,food,eaten,state='ready',timer=null,best=[0,0,0];
+try{const b=JSON.parse(localStorage.getItem('game-ular-rekor'));if(Array.isArray(b)&&b.length==3)best=b}catch(e){}
+const saveBest=()=>{try{localStorage.setItem('game-ular-rekor',JSON.stringify(best))}catch(e){}};
+const btn=(txt,icon)=>`<button class="kbtn" id="u-go">${ic(icon)}${txt}</button>`;
+function rndFood(){let p;do{p={x:Math.floor(Math.random()*G),y:Math.floor(Math.random()*G)}}while(snake.some(s=>s.x==p.x&&s.y==p.y));return p}
+function showOv(h){$('ov').innerHTML=h;$('ov').style.display='flex'}
+function hideOv(){$('ov').style.display='none'}
+function hud(){
+  $('apel').textContent=eaten;$('skor').textContent=String(eaten*10).padStart(4,'0');$('mode').textContent=LV[lv].n;$('rekor').textContent=best[lv];
+  document.querySelectorAll('#u-lv .pc').forEach(b=>{const on=+b.dataset.l==lv;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  $('pbtn').innerHTML=ic(state=='play'?'player-pause':'player-play');
+}
+function reset(){
+  snake=[{x:8,y:10},{x:7,y:10},{x:6,y:10},{x:5,y:10}];dir={x:1,y:0};nextDir=dir;eaten=0;food=rndFood();
+  clearInterval(timer);timer=null;state='ready';hud();draw();
+  showOv(`<div style="font-size:26px;font-weight:600">GAME ULAR</div><div style="font-size:15px;margin-top:6px">Tekan panah atau tombol Mulai</div>${btn('Mulai','player-play')}`);
+  $('go').onclick=()=>{play();$('lcd').focus()};
+}
+function draw(){
+  x.fillStyle=BG;x.fillRect(0,0,360,360);
+  x.fillStyle=LIGHT;for(let i=0;i<G;i++)for(let j=0;j<G;j++)x.fillRect(i*CS+CS/2-1,j*CS+CS/2-1,2,2);
+  if(!LV[lv].wrap){x.strokeStyle=INK;x.lineWidth=3;x.strokeRect(1.5,1.5,357,357)}
+  const fx=food.x*CS,fy=food.y*CS;x.fillStyle=INK;
+  x.fillRect(fx+5,fy+6,8,9);x.fillRect(fx+4,fy+8,10,5);x.fillRect(fx+8,fy+2,2,4);x.fillRect(fx+10,fy+3,3,2);
+  snake.forEach((s,i)=>{const p=i==0?0:1.5;x.fillStyle=INK;x.fillRect(s.x*CS+p,s.y*CS+p,CS-p*2,CS-p*2)});
+  const h=snake[0];x.fillStyle=BG;
+  const ex=dir.x!=0?[[h.x*CS+(dir.x>0?11:5),h.y*CS+4],[h.x*CS+(dir.x>0?11:5),h.y*CS+12]]:[[h.x*CS+4,h.y*CS+(dir.y>0?11:5)],[h.x*CS+12,h.y*CS+(dir.y>0?11:5)]];
+  ex.forEach(([a,b])=>x.fillRect(a,b,3,3));
+}
+function play(){if(state=='over')return reset();state='play';hideOv();clearInterval(timer);timer=setInterval(step,LV[lv].ms);hud();}
+function pause(){
+  if(state=='play'){state='pause';clearInterval(timer);showOv(`<div style="font-size:24px;font-weight:600">JEDA</div>${btn('Lanjut','player-play')}`);$('go').onclick=()=>{play();$('lcd').focus()};hud();}
+  else if(state=='pause'||state=='ready')play();
+}
+function over(){
+  state='over';clearInterval(timer);
+  const rec=eaten>best[lv];if(rec){best[lv]=eaten;saveBest();}hud();
+  showOv(`<div style="font-size:26px;font-weight:600">GAME OVER</div><div style="font-size:16px;margin-top:6px">Kamu makan ${eaten} apel</div>${rec&&eaten>0?'<div style="font-size:15px;margin-top:4px">Rekor baru!</div>':''}${btn('Main lagi','refresh')}`);
+  $('go').onclick=()=>{reset();play();$('lcd').focus()};
+}
+function step(){
+  dir=nextDir;
+  const h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};
+  if(LV[lv].wrap){h.x=(h.x+G)%G;h.y=(h.y+G)%G;}
+  else if(h.x<0||h.y<0||h.x>=G||h.y>=G)return over();
+  const grow=h.x==food.x&&h.y==food.y;
+  if((grow?snake:snake.slice(0,-1)).some(s=>s.x==h.x&&s.y==h.y))return over();
+  snake.unshift(h);if(grow){eaten++;food=rndFood();hud();}else snake.pop();
+  draw();
+}
+function turn(d){
+  const D={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}}[d];if(!D)return;
+  if(D.x==-dir.x&&D.y==-dir.y)return;
+  nextDir=D;if(state=='ready')play();
+}
+$('pad').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.d=='pause'?pause():turn(b.dataset.d)};
+$('lv').onclick=e=>{const b=e.target.closest('.pc');if(b){lv=+b.dataset.l;reset();$('lcd').focus()}};
+$('lcd').onclick=e=>{if(!e.target.closest('button'))$('lcd').focus()};
+const tabHidden=()=>document.getElementById('tab-ular').classList.contains('hidden');
+document.addEventListener('keydown',e=>{
+  if(tabHidden()||e.target.tagName=='INPUT')return;
+  const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',w:'up',s:'down',a:'left',d:'right'}[e.key];
+  if(k){e.preventDefault();turn(k)}else if(e.key==' '||e.key=='p'){e.preventDefault();pause()}
+});
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{if(state=='play'&&t.dataset.tab!=='ular')pause()}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&state=='play')pause()});
+let sx=0,sy=0;
+$('lcd').addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$('lcd').addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
+$('lcd').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;turn(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))});
+reset();
 })();
 </script>
 </body>
